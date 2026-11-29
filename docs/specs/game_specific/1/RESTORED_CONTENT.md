@@ -26,24 +26,24 @@ The Mewtwo battle is unlocked when ALL of the following are cleared:
 - AND Either:
   - Nintendo Cup 99 Master Ball
   - Poke Cup Master Ball
-  - or ALL OF THE FOLLOWING:
+  - or BOTH:
     - Poke Cup Ultra Ball
     - Nintendo Cup 99 Ultra Ball
 
-The Doduo Tower is unlocked when ANY of the following are clears:
+The Doduo Tower is unlocked when ANY of the following are cleared:
 - Prime Cup Master Ball
 - Nintendo Cup 99 Master Ball
 - Poke Cup Master Ball
-- or ALL OF THE FOLLOWING:
+- or BOTH:
   - Poke Cup Ultra Ball
   - Nintendo Cup 99 Ultra Ball
 
-The Dodrio Tower is unlocked when ALL of the following are clears:
+The Dodrio Tower is unlocked when ALL of the following are cleared:
 - Prime Cup
 - ANY of the following:
   - Nintendo Cup 99 Master Ball
   - Poke Cup Master Ball
-  - or ALL OF THE FOLLOWING:
+  - or BOTH:
     - Poke Cup Ultra Ball
     - Nintendo Cup 99 Ultra Ball
 
