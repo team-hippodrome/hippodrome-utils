@@ -141,7 +141,7 @@ int main(void) {
     {
         uint8_t* data;
         size_t size = hu_tm_serialize(tm, &data);
-        unsigned rec = data[6] | (data[7] << 8), count = data[8], old_rec = rec - 24;
+        unsigned rec = data[6] | (data[7] << 8), count = data[8], old_rec = rec - 36;
         size_t old_size = 12 + (size_t)count * old_rec + 4;
         uint8_t* old = (uint8_t*)calloc(1, old_size);
         uint32_t crc;
@@ -160,6 +160,46 @@ int main(void) {
         free(old);
         free(data);
     }
+
+    /* The held item seen survives the file and the team being shown again; a file from before it loads with none. */
+    CHECK(hu_tm_find_mon(hu_tm_find(tm, k), 95)->item == 0);
+    hu_tm_record_item(tm, k, 95, 0);
+    CHECK(!hu_tm_dirty(tm));
+    hu_tm_record_item(tm, k, 95, 0x92); /* LEFTOVERS */
+    CHECK(hu_tm_dirty(tm));
+    CHECK_EQ(hu_tm_find_mon(hu_tm_find(tm, k), 95)->item, 0x92);
+    CHECK_EQ(hu_tm_save(tm, path), HU_TM_OK);
+    hu_tm_record_item(tm, k, 95, 0x92);
+    CHECK(!hu_tm_dirty(tm));
+    CHECK_EQ(hu_tm_load(tm2, path), HU_TM_OK);
+    CHECK_EQ(hu_tm_find_mon(hu_tm_find(tm2, k), 95)->item, 0x92);
+    CHECK_EQ(hu_tm_find_mon(hu_tm_find(tm2, k), 95)->se_min, 4096);
+    hu_tm_record_team(tm2, k, team, 3);
+    CHECK_EQ(hu_tm_find_mon(hu_tm_find(tm2, k), 95)->item, 0x92);
+    hu_tm_record_item(tm, other, 6, 0x9E); /* a Pokémon not shown yet is added */
+    CHECK_EQ(hu_tm_find_mon(hu_tm_find(tm, other), 6)->item, 0x9E);
+    {
+        uint8_t* data;
+        size_t size = hu_tm_serialize(tm, &data);
+        unsigned rec = data[6] | (data[7] << 8), count = data[8], old_rec = rec - 12;
+        size_t old_size = 12 + (size_t)count * old_rec + 4;
+        uint8_t* old = (uint8_t*)calloc(1, old_size);
+        uint32_t crc;
+        CHECK_EQ(size, 12 + (size_t)count * rec + 4);
+        memcpy(old, data, 12);
+        old[6] = (uint8_t)old_rec;
+        old[7] = (uint8_t)(old_rec >> 8);
+        for (unsigned i = 0; i < count; i++) memcpy(old + 12 + i * old_rec, data + 12 + i * rec, old_rec);
+        crc = hu_crc32(old, old_size - 4);
+        for (int i = 0; i < 4; i++) old[old_size - 4 + i] = (uint8_t)(crc >> (8 * i));
+        CHECK_EQ(hu_tm_deserialize(tm2, old, old_size), HU_TM_OK);
+        const hu_tm_mon* onix = hu_tm_find_mon(hu_tm_find(tm2, k), 95);
+        CHECK_EQ(onix->item, 0);
+        CHECK_EQ(onix->se_min, 4096);
+        free(old);
+        free(data);
+    }
+    CHECK_EQ(hu_tm_save(tm, path), HU_TM_OK);
 
     /* A damaged file is refused and leaves the store empty. */
     FILE* f = fopen(path, "r+b");
