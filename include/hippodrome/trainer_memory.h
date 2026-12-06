@@ -3,7 +3,8 @@
  *
  * A trainer is identified by hu_tm_key (game, cup, division, round 1/2, trainer index). For each one the store keeps
  * whether the player has reached it, the team it showed (species, level, moveset), and for each of its Pokémon a bit
- * mask over its moveset of the moves the player has seen it use, plus its speed estimate. Move ids are 16-bit, so
+ * mask over its moveset of the moves the player has seen it use, plus its speed estimate and the held item it was seen
+ * using. Move ids are 16-bit, so
  * custom and backported moves from mods fit.
  *
  * Which keys share knowledge (e.g. one game's cups having the same teams) and which modes have no memory at all are
@@ -54,6 +55,9 @@ typedef struct hu_tm_mon {
     /* The stat experience range the opponents' Pokémon were held in when `speed` was learned (Stat Exp difficulty;
      * 0 and 65535 under the base rules). SPEED_STAT_ESTIMATE: the estimate is adjusted when that setting changes. */
     uint16_t se_min, se_max;
+    /* The held item the player has seen it use (a battle message named it), as the game's own item id; 0 = not seen.
+     * Games without held items leave it 0. */
+    uint16_t item;
 } hu_tm_mon;
 
 enum hu_tm_trainer_flags {
@@ -108,6 +112,9 @@ void hu_tm_record_sent_out(hu_tm* tm, hu_tm_key key, uint8_t species, uint8_t le
  * Creates the trainer and the Pokémon if needed; a move not in the known moveset takes a free slot or is dropped
  * if all 4 are known. */
 void hu_tm_record_move(hu_tm* tm, hu_tm_key key, uint8_t species, uint16_t move);
+/* The trainer's `species` was seen holding `item` (a battle message named it, e.g. Leftovers restoring HP).
+ * Creates the trainer and the Pokémon if needed; a later sighting replaces an earlier one. */
+void hu_tm_record_item(hu_tm* tm, hu_tm_key key, uint8_t species, uint16_t item);
 /* Deprecated: use hu_tm_record_speed_se. Merges estimates under the base rules' Stat Exp (0 to 65535).
  * Leaves an estimate recorded under other bounds unchanged because this call cannot rescale it. */
 void hu_tm_record_speed(hu_tm* tm, hu_tm_key key, uint8_t species, hu_speed_range range);

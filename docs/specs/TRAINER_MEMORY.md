@@ -14,6 +14,7 @@ Trainer memory should reveal the following:
 - The trainer's portrait (the picture shown on the VS screen), if the player has met that trainer before
 - Each revealed pokemon's icon
 - Moves the player has seen the pokemon use in battle before, including moves that missed or failed (see the Moves section of ./PARTY_SUMMARY_BARS.md)
+- The held item of the pokemon, once a battle message has named it (games with held items; see the Held item section of ./PARTY_SUMMARY_BARS.md)
 - The speed stat estimate of the pokemon (See ./SPEED_STAT_ESTIMATE). If a stored speed estimate contradicts the pokemon's true raw Speed (for example from a stale or corrupted save), it is cleared and reset to the initial range rather than kept.
 
 # Window

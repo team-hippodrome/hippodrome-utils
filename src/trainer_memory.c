@@ -139,6 +139,7 @@ void hu_tm_record_team(hu_tm* tm, hu_tm_key key, const hu_tm_team_entry* team, i
             m->speed = prev->speed;
             m->se_min = prev->se_min;
             m->se_max = prev->se_max;
+            m->item = prev->item;
             if (prev->level != 0 && prev->level != team[i].level) {
                 m->flags &= (uint8_t)~HU_TM_MON_HAS_SPEED;
             }
@@ -215,6 +216,16 @@ void hu_tm_record_move(hu_tm* tm, hu_tm_key key, uint8_t species, uint16_t move)
         m->seen |= (uint8_t)(1u << slot);
         tm->dirty = true;
     }
+}
+
+void hu_tm_record_item(hu_tm* tm, hu_tm_key key, uint8_t species, uint16_t item) {
+    hu_tm_trainer* t = get(tm, key);
+    hu_tm_mon* m = t ? get_mon(tm, t, species) : NULL;
+    if (m == NULL || item == 0 || m->item == item) {
+        return;
+    }
+    m->item = item;
+    tm->dirty = true;
 }
 
 void hu_tm_record_speed(hu_tm* tm, hu_tm_key key, uint8_t species, hu_speed_range range) {
@@ -301,7 +312,8 @@ bool hu_tm_dirty(const hu_tm* tm) {
  * Record: key (game, cup, division, round, trainer), flags, team_count, pad, then 6 mons of MON_SIZE bytes:
  *   species, level, seen, flags, moves u16[4], speed min u16, speed max u16,
  * then the name (HU_TM_NAME_BYTES), then (added later; a record without it is from before) each mon's stat
- * experience range: se min u16, se max u16 (6 x 4 bytes). A reader takes records of the size the header gives, so
+ * experience range: se min u16, se max u16 (6 x 4 bytes), then (added later again) each mon's held item seen, u16
+ * (6 x 2 bytes, 0 = none seen). A reader takes records of the size the header gives, so
  * later versions can add fields at the end of a record. */
 #define TM_MAGIC "HPTM"
 #define TM_VERSION 1
@@ -309,7 +321,9 @@ bool hu_tm_dirty(const hu_tm* tm) {
 #define MON_SIZE (4 + 2 * HU_TM_MOVES + 4)
 #define RECORD_SIZE_V1 (8 + HU_TM_TEAM_MAX * MON_SIZE + HU_TM_NAME_BYTES)
 #define SE_OFFSET RECORD_SIZE_V1
-#define RECORD_SIZE (RECORD_SIZE_V1 + HU_TM_TEAM_MAX * 4)
+#define RECORD_SIZE_SE (RECORD_SIZE_V1 + HU_TM_TEAM_MAX * 4)
+#define ITEM_OFFSET RECORD_SIZE_SE
+#define RECORD_SIZE (RECORD_SIZE_SE + HU_TM_TEAM_MAX * 2)
 
 size_t hu_tm_serialize(const hu_tm* tm, uint8_t** out) {
     size_t size = HEADER_SIZE + tm->count * RECORD_SIZE + 4;
@@ -350,6 +364,7 @@ size_t hu_tm_serialize(const hu_tm* tm, uint8_t** out) {
             hu_put16(q + 6 + 2 * HU_TM_MOVES, m->speed.max);
             hu_put16(p + SE_OFFSET + j * 4, m->se_min);
             hu_put16(p + SE_OFFSET + j * 4 + 2, m->se_max);
+            hu_put16(p + ITEM_OFFSET + j * 2, m->item);
         }
         memcpy(p + 8 + HU_TM_TEAM_MAX * MON_SIZE, t->name, HU_TM_NAME_BYTES);
         p += RECORD_SIZE;
@@ -395,13 +410,14 @@ hu_tm_io hu_tm_deserialize(hu_tm* tm, const uint8_t* data, size_t size) {
             }
             m->speed.min = hu_get16(q + 4 + 2 * HU_TM_MOVES);
             m->speed.max = hu_get16(q + 6 + 2 * HU_TM_MOVES);
-            if (record_size >= RECORD_SIZE) {
+            if (record_size >= RECORD_SIZE_SE) {
                 m->se_min = hu_get16(p + SE_OFFSET + j * 4);
                 m->se_max = hu_get16(p + SE_OFFSET + j * 4 + 2);
             } else {
                 m->se_min = 0;
                 m->se_max = HU_STAT_EXP_MAX;
             }
+            m->item = record_size >= RECORD_SIZE ? hu_get16(p + ITEM_OFFSET + j * 2) : 0;
         }
         memcpy(t->name, p + 8 + HU_TM_TEAM_MAX * MON_SIZE, HU_TM_NAME_BYTES);
         t->name[HU_TM_NAME_BYTES - 1] = 0;
