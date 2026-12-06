@@ -2,6 +2,8 @@
 
 The Vs Rival Fight is the only fight where you are allowed to bring 6 Pokemon while the rival only has 3 (Mewtwo, Ho-oh, and Lugia). Even with this advantage, the fight still feels unfair to the rival despite being the climax of the game. This enhancement gives the rival a full team of 6.
 
+This enhancement is OFF by default.
+
 ## Round 1 additions
 Gengar @ Berserk Gene  
 - Explosion  
