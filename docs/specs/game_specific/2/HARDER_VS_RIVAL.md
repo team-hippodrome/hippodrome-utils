@@ -24,7 +24,7 @@ IVs: 26 Def
 
 ## Round 2 Additions 
 
-Mew @ King's Rock  
+Mew @ Scope Lens 
 - Swords Dance  
 - Submission  
 - Earthquake  
