@@ -1,0 +1,2 @@
+# What is it
+This enhancement allows you to seed the challenge cup. It can be inputted by pressing Z right at the division selection screen. Only legitimate RNG values the game can produce are supported. This enhancement is turned OFF by default.

@@ -1,0 +1,2 @@
+# What is it
+This enhancement allows you to seed the battle order of the Lv 50 tournament. It can be inputted by pressing Z right before the Pokemon selection screen. Only legitimate RNG values the game can produce are supported.
