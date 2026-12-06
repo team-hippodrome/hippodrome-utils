@@ -22,6 +22,7 @@ IVs: 26 Def
 - Hidden Power [Ice]  
 - Agility  
 
+DVs and Stat Exp should be set comparable to the Rival's vanilla Pokemon
 ## Round 2 Additions 
 
 Mew @ Scope Lens 
@@ -42,3 +43,5 @@ IVs: 6 HP / 24 Atk / 24 Def
 - Earthquake  
 - Crunch  
 - Rock Slide  
+
+DVs and Stat Exp should be set comparable to the Rival's vanilla Pokemon (except for Tyranitar who needs its Dvs set to the listed ones to have Hidden Power Fighting)
