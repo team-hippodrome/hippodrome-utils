@@ -10,6 +10,7 @@ Cards comprise of:
 4. A view of known moves of the pokemon
 5. A listing of the (estimated) speed stat of a pokemon
 6. Name (the Pokemon's nickname, or species name if no nickname exists)
+7. The held item, in games with held items (Stadium 2)
 
 We call the  pokemon the card stores information of its referent. 
 
@@ -63,6 +64,9 @@ Move names are colored according to their move type.
 
 ## Speed stat estimate
 see ./SPEED_STAT_ESTIMATE.md
+
+## Held item
+Stadium 2 only: the held item is shown on the speed line, after the speed estimate. The player's own Pokémon in single player show theirs from the start. The COM's (and both sides' in multiplayer) show it once a battle message has named it (in Stadium 2 the messages with the item-name token, such as Leftovers restoring HP, a berry being eaten or Thief stealing it), or if trainer memory is on, according to the trainer memory. The card keeps showing the item after it is used up or stolen: it is the item the Pokémon brought. Names that overflow follow the move-name rules.
 
 
 # Location
