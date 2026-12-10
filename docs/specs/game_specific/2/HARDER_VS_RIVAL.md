@@ -40,10 +40,10 @@ Snorlax @ Polkadot Bow
 - Body Slam  
 
 Tyranitar @ Black Glasses  
-IVs: 6 HP / 24 Atk / 24 Def  
-- Hidden Power [Fighting]  
+IVs: 26 Atk / 26 Def  
+- Hidden Power [Bug]  
 - Earthquake  
 - Crunch  
 - Rock Slide  
 
-DVs and Stat Exp should be set comparable to the Rival's vanilla Pokemon (except for Tyranitar who needs its Dvs set to the listed ones to have Hidden Power Fighting)
+DVs and Stat Exp should be set comparable to the Rival's vanilla Pokemon (except for Tyranitar who needs its Dvs set to the listed ones to have Hidden Power Bug)
