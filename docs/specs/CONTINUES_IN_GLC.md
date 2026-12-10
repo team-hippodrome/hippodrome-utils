@@ -1,0 +1,401 @@
+# What it is
+
+In Stadium 1 and 2, the Gym Leader Castle (GLC) does not have the Continue function that Stadium Cups have: winning with no faints does not award a continue. This enhancement adds that feature to the Gym Leader Castle in two formats called "On" and "Cup." The Launcher lists them as "Off," "On," and "Cup."
+
+The description of the options should say:
+> Rewards continues for clearing GLC fights without a single Pokemon fainting. "On" keeps the current format, while "Cup" redesigns the GLC to behave like the Stadium Cups, where players fight trainers in sets of 8 in a row. Additional trainers are added to ensure that each cup in the GLC has 8 trainers.
+
+This enhancement is set to "On" by default.
+
+## On
+On simply adds continues to the Gym Leader Castle without changing the format beyond that.
+
+## Cup
+Cup reformats the Gym Leader Castle to behave like Stadium Cups, in which you fight 8 opponents per cup.
+
+Since the Elite 4 causes the number of trainers in the GLC not to be cleanly divisible by 8, Cup adds additional trainers to round out the roster. Their Stat Exp. and DVs should be comparable to those of the Elite 4 and Champion.
+
+When Cup is enabled, the node-based GLC map "combines" nodes according to the Gym Leaders they contain. The first node in Stadium 1 makes the Pewter and Cerulean Gym nodes appear "hovered," while the first node in Stadium 2 makes Violet, Azalea, and Goldenrod appear hovered. Hovering over a node shows all Gym Leaders contained in that node's cup.
+
+Trainers fight in the same arenas as they do in the vanilla game, so the arena can change between fights in the same cup.
+
+## Stadium 1 GLC Cups
+GLC cups in Stadium 1 append the gym roster of even-numbered gyms to the rosters of odd-numbered gyms. For example, the trainers in the first GLC cup would be the trainers from Pewter and Cerulean:
+
+1. Bug Boy
+2. Lad
+3. Jr♂
+4. Brock
+5. Fisher
+6. Jr♀
+7. Swimmer
+8. Misty
+
+### Stadium 1 Elite 4
+
+Since the Elite 4 contains only 5 trainers, different versions of the Rival and a battle with Professor Oak are included, making the Elite 4 cup:
+
+1. Lorelei
+2. Bruno
+3. Agatha
+4. Lance
+5. Rival
+6. Blue
+7. Gary
+8. Oak
+
+Rival, Blue, and Gary all share the same graphics and should follow their canonical names in other languages. Blue is the game character, Gary is the anime character, and Rival is simply the generic term "rival."
+
+Rival will always have the rival's rental team (the one with the Clefable).
+
+Blue will have the Rival's RGB team depending on the party's starter choice (see `docs\specs\game_specific\1\RIVAL_BUG_FIX.md` for details). Gary will have the Rival's Yellow team. The correspondence between the two is shown below.
+
+For Round 1:
+
+| RGB Starter Choice | Yellow Fight History                 | Blue Team                   | Gary Team                    | Shared                                          |
+| ------------------ | ------------------------------------ | --------------------------- | ---------------------------- | ----------------------------------------------- |
+| Charmander         | Lose at Oak’s Lab & lose on Route 22 | Blastoise, Dodrio           | Vaporeon, Sandslash          | Magneton, Alakazam, Arcanine, Exeggutor  |
+| Squirtle           | Win at Oak’s Lab & win on Route 22   | Venusaur, Gyarados, Dodrio  | Jolteon, Cloyster, Sandslash | Arcanine, Alakazam, Exeggutor            |
+| Bulbasaur          | Win at Oak’s Lab & skip Route 22     | Charizard, Gyarados, Dodrio | Flareon, Cloyster, Sandslash | Alakazam, Magneton, Exeggutor            |
+
+Round 2:
+
+| RGB Starter Choice | Yellow Fight History                 | Blue Team                            | Gary Team                               | Shared                                                     |
+| ------------------ | ------------------------------------ | ------------------------------------ | --------------------------------------- | ---------------------------------------------------------- |
+| Charmander         | Lose at Oak’s Lab & lose on Route 22 | Blastoise                            | Vaporeon                                | Magneton, Alakazam, Arcanine, Exeggutor, Sandslash  |
+| Squirtle           | Win at Oak’s Lab & win on Route 22   | Venusaur, Gyarados, Magneton, Dodrio | Jolteon, Cloyster, Exeggutor, Sandslash | Arcanine, Alakazam                                  |
+| Bulbasaur          | Win at Oak’s Lab & skip Route 22     | Charizard, Gyarados, Dodrio          | Flareon, Cloyster, Sandslash            | Alakazam, Magneton, Exeggutor                       |
+
+Oak's trainer portrait is created from his Pokemon Lab graphics, with his face and eyes combined into one sprite.
+
+Oak's Round 1 team is based on his unused RGB fight and the Pokemon he uses in the anime.
+
+```
+Oak Round 1
+
+Exeggutor
+- Explosion
+- Sleep Powder
+- Psychic
+- Mega Drain
+
+Gyarados
+- Hydro Pump
+- Thunderbolt
+- Body Slam
+- Hyper Beam
+
+Arcanine
+- Flamethrower
+- Body Slam
+- Fire Blast
+- Toxic
+
+Tauros
+- Hyper Beam
+- Blizzard
+- Body Slam
+- Earthquake
+
+Charizard
+- Earthquake
+- Swords Dance
+- Body Slam
+- Flamethrower
+
+Dragonite
+- Wrap
+- Thunder Wave
+- Ice Beam
+- Thunderbolt
+```
+
+In Round 2, Oak uses a "Big 5" Generation 1 OU team.
+
+```
+Oak Round 2 Team
+
+Alakazam
+- Psychic
+- Seismic Toss
+- Thunder Wave
+- Recover
+
+Exeggutor
+- Psychic
+- Sleep Powder
+- Mega Drain
+- Explosion
+
+Starmie
+- Psychic
+- Blizzard
+- Thunder Wave
+- Recover
+
+Chansey
+- Ice Beam
+- Thunderbolt
+- Thunder Wave
+- Soft-Boiled
+
+Snorlax
+- Body Slam
+- Self-Destruct
+- Reflect
+- Rest
+
+Tauros
+- Body Slam
+- Earthquake
+- Blizzard
+- Hyper Beam
+```
+
+Oak's Pokemon have maximum DVs and Stat Exp.
+
+## Stadium 2 GLC Cups
+
+Due to variable Gym lengths and a wider gap in difficulty between Gym Leaders and their Gym Trainers, Stadium 2's GLC Cups are more explicitly designed. Two trainers are added: Cal, using his Free Battle portraits, and Earl, using his Academy graphics to create a portrait. Cal's and Earl's teams are listed in the sections following the cup listings.
+
+### Stadium 2 GLC Cup Listings
+
+#### 1st Cup
+Combines Violet, Azalea, and Goldenrod.
+
+Trainer order:
+1. Bird Keeper Matt (Violet)
+2. Bug Catcher Chaz (Azalea)
+3. Twins Min & Lyn (Azalea)
+4. Lass Lois (Goldenrod)
+5. Beauty Rita (Goldenrod)
+6. Falkner (Violet)
+7. Bugsy (Azalea)
+8. Whitney (Goldenrod)
+
+#### 2nd Cup
+Combines Ecruteak, Cianwood, Olivine, and the first two Blackthorn trainers.
+
+The first two Blackthorn trainers appear this early because they are not really trying to be Dragon-type trainers, and moving them prevents the Team Rocket fight from being split up.
+
+1. Medium Holly (Ecruteak)
+2. Sage Ty (Ecruteak)
+3. Blackbelt Nick (Cianwood)
+4. Cooltrainer M Vince (Blackthorn)
+5. Cooltrainer F Gloria (Blackthorn)
+6. Morty (Ecruteak)
+7. Chuck (Cianwood)
+8. Jasmine (Olivine)
+
+#### 3rd Cup
+Plays the Rocket takeover cutscene upon being unlocked. Covers the takeover, Mahogany, and Clair.
+
+1. Rocket Grunt M (Takeover)
+2. Rocket Grunt F (Takeover)
+3. Rocket Executive F (Takeover)
+4. Rocket Executive M (Takeover)
+5. Boarder Alvin (Mahogany)
+6. Skier Kathy (Mahogany)
+7. Pryce (Mahogany)
+8. Clair (Blackthorn)
+
+Plays the Johto GLC clear cutscene upon being beaten. It does not unlock the Elite 4 at the top of the Johto GLC.
+
+#### 4th Cup
+
+Covers the Kanto Gym Leaders, who use their own graphics. Plays the Kanto GLC unlock cutscene upon being beaten. Trainers are fought in their respective arenas.
+
+1. Brock
+2. Misty
+3. Lt. Surge
+4. Erika
+5. Sabrina
+6. Janine
+7. Blaine
+8. Blue
+
+Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
+
+#### 5th Cup
+
+Plays the Elite 4 intro cutscene upon being unlocked.
+
+Trainers have the arena in which they are fought listed next to them. The battle theme is set to the arena's usual theme.
+
+1. Cal (Free Battle)
+2. Will (Elite 4 #1)
+3. Koga (Elite 4 #2)
+4. Bruno (Elite 4 #3)
+5. Karen (Elite 4 #4)
+6. Lance (Champion)
+7. Red (Mt. Silver)
+8. Earl (Academy)
+
+### Cal's Team
+
+Cal's teams are based on Pokemon that can be rolled in Battle Now!, prioritizing Johto Pokemon.
+
+Round 1:
+```
+Mareep♀ @ PRZCureBerry
+- Thunder
+- Iron Tail
+- Swift
+- Flash
+
+Cyndaquil♀ @ Mint Berry
+- Flame Wheel
+- Cut
+- Rollout
+- SmokeScreen
+
+Chikorita♀ @ Ice Berry
+- Giga Drain
+- Tackle
+- Mud-Slap
+- Reflect
+
+Larvitar♀ @ Berry Juice
+- Earthquake
+- Bite
+- Sandstorm
+- Leer
+
+Teddiursa♀ @ Bitter Berry
+- Slash
+- Rollout
+- Defense Curl
+- Leer
+
+Remoraid♀ @ Burnt Berry
+- BubbleBeam
+- Psybeam
+- Thief
+- Defense Curl
+```
+
+Round 2:
+```
+Ampharos♀ @ Magnet
+- Thunder
+- Iron Tail
+- Cotton Spore
+- Rain Dance
+
+Donphan♀ @ Soft Sand
+- Earthquake
+- Rapid Spin
+- Flail
+- Curse
+
+Miltank♀ @ Pink Bow
+- Stomp
+- Fire Punch
+- Rollout
+- Defense Curl
+
+Skarmory♀ @ Metal Coat
+- Steel Wing
+- Fly
+- Swift
+- Sand-Attack
+
+Houndoom♀ @ BlackGlasses
+- Flamethrower
+- Bite
+- Smog
+- Roar
+
+Octillery♀ @ Mystic Water
+- Octazooka
+- Aurora Beam
+- Psybeam
+- Hyper Beam
+```
+
+### Earl's Team
+Earl's Pokemon are based on competitive Generation 2 OU teams, adjusted for Item Clause.
+
+Round 1:
+```
+Smeargle @ Quick Claw
+- Spore
+- Agility
+- Baton Pass
+- Spikes
+
+Scizor @ PRZ Cure Berry
+IVs: 26 Atk / 26 Def
+- Hidden Power [Bug]
+- Agility
+- Baton Pass
+- Swords Dance
+
+Snorlax @ Leftovers
+- Double-Edge
+- Earthquake
+- Belly Drum
+- Protect
+
+Marowak @ Thick Club
+IVs: 26 Atk / 26 Def
+- Earthquake
+- Rock Slide
+- Fire Blast
+- Hidden Power [Bug]
+
+Jolteon @ Gold Berry
+IVs: 14 HP / 28 Atk / 26 Def
+- Agility
+- Thunder
+- Hidden Power [Water]
+- Baton Pass
+
+Machamp @ Miracle Berry
+IVs: 26 Atk / 26 Def
+- Cross Chop
+- Rock Slide
+- Meditate
+- Hidden Power [Bug]
+```
+
+Round 2:
+```
+Zapdos @ King's Rock
+IVs: 22 Atk / 26 Def
+- Thunder
+- Hidden Power [Ice]
+- Sleep Talk
+- Rest
+
+Snorlax @ Leftovers
+- Double-Edge
+- Earthquake
+- Curse
+- Rest
+
+Cloyster @ Miracle Berry
+- Surf
+- Ice Beam
+- Toxic
+- Explosion
+
+Exeggutor @ Bright Powder
+- Sleep Powder
+- Psychic
+- Giga Drain
+- Explosion
+
+Steelix @ Gold Berry
+- Earthquake
+- Curse
+- Roar
+- Explosion
+
+Vaporeon @ Mystic Water
+IVs: 2 Atk
+- Surf
+- Growth
+- Sleep Talk
+- Rest
+```
