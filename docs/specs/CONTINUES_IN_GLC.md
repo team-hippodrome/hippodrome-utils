@@ -201,6 +201,8 @@ Plays the Rocket takeover cutscene upon being unlocked. Covers the takeover, Mah
 
 Plays the Johto GLC clear cutscene upon being beaten. It does not unlock the Elite 4 at the top of the Johto GLC.
 
+Also Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
+
 #### 4th Cup
 
 Covers the Kanto Gym Leaders, who use their own graphics. Plays the Kanto GLC unlock cutscene upon being beaten. Trainers are fought in their respective arenas.
@@ -213,8 +215,6 @@ Covers the Kanto Gym Leaders, who use their own graphics. Plays the Kanto GLC un
 6. Janine
 7. Blaine
 8. Blue
-
-Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
 
 #### 5th Cup
 
