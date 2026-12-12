@@ -422,3 +422,7 @@ IVs: 2 Atk
 |"See me after class!"|Alternative Win Quote|
 |"Congratulations! You earned this!"|Lose Quote|
 |"You passed with flying colors!"|Alterative Lose Quote|
+|"You're quitting after you've come this far? That's unfortunate."|Forfeit Reaction|
+|"There is no such thing as bad luck, just poor planning."|Forfeit Reaction|
+|"It's easy to play to lose, easier to play to win. But playing to draw requires true skill!"|Draw Reaction|
+|"A minor setback..."|Fainted Pokemon Reaction|
