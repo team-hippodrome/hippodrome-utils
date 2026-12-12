@@ -6,7 +6,8 @@ assets/font/unifont_subset.otf: the same characters as an outline font, for text
 The ports draw translated text with these glyphs (hippodrome/text_font.h). Han characters and kana come from
 unifont_jp (Japanese glyph shapes), everything else from unifont. The set is the union of every port's tables, so run
 it with all of them after any table gains characters (a port's checkout of each repository):
-    python3 tools/font/make_unifont_subset.py --tables ../plethron/translations/*.csv ../stadion/translation/*.csv
+    python3 tools/font/make_unifont_subset.py --tables ../plethron/translations/*.csv ../stadion/translation/*.csv \
+        ../diaulos/translation/*.csv
     (--extra <file>: strings a port draws itself that are in no table; --fonts: where unifont*.otf are)
 --check only reports characters missing from the committed subset (exit 1 when any are).
 
