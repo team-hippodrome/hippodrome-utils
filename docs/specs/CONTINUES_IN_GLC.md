@@ -399,3 +399,26 @@ IVs: 2 Atk
 - Sleep Talk
 - Rest
 ```
+
+### Earl Dialogue Lines
+
+|Line|Trigger|Notes|
+|---|---|---|
+|"Hoo, ho! Not so fast! You still have one final test before you clear the CASTLE!"|Intro Line||
+|"If you made it this far, we must battle! For research!"|Alternative Intro Line|
+|"Too cool for school? Let's see just how far street smarts will get you!"|First Pokemon sent out, save file never completes trainer class in the academy|
+|"Let's see if you're the type of dropout that joins SILPH CO. or the type that becomes a BIKER!"|First Pokemon sent out, save file has trainer class completed but doesn't have Elite Four class completed in the academy|
+|"This should be easy for a star student like you, right?"|First Pokemon sent out, save file has Elite Four class completed in the academy|
+|"No, no, this won't do! Come back, {}!"|Voluntary Switch|
+|"{} is ideal for this situation."|Send out after Voluntary Switch|
+|"A critical hit like that hardly matters in the grand scheme of things!"|Landing Critical Hit|Joke on "Crit didn't matter" in competitive Pokemon Slang|
+|"Hmph... you weren't gambling on landing that critical hit, right?"|Receiving Critical Hit|Joke on "Crit didn't matter" in competitive Pokemon Slang|
+|"Glad you remembered that lesson, unlike SOME students."|Own pokemon being statused by a move that shares the type of the Pokemon (e.g. Snorlax Paralyzed by Body Slam)|Reference to the fact that at one point Earl's Pokemon Academy had better documentation than Smogon on gen1 mechanics. For years the gen1 battle simulators let normal types be paralyzed by Body Slam but Earl mentioned that this wasn't the case in gen1 in one of his lessons.|
+|"Pay attention, student! This is called gaining a tempo."|Using Explosion||
+|"....and that is called losing a tempo."|Landing Explosion on a Rock, Ghost, or Steel Type Pokemon|
+|"The school board can't stop me from doing this!"|Using Baton Pass|Reference to Smogon's Baton Pass restrictions|
+|"If you need a refresher on the type chart, you can always come back to the ACADEMY!"|Hit by a move that his Pokemon is immune to|
+|"You might want to brush up on battling theory at the ACADEMY before trying again."|Win Quote|
+|"See me after class!"|Alternative Win Quote|
+|"Congratulations! You earned this!"|Lose Quote|
+|"You passed with flying colors!"|Alterative Lose Quote|
