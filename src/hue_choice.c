@@ -110,6 +110,67 @@ int16_t hu_hue_step_in_range(int16_t shift, int direction, int16_t min_degrees, 
     return (int16_t)next;
 }
 
+int16_t hu_hue_turn(int16_t shift, int32_t units) {
+    return (int16_t)wrap((int32_t)shift + units);
+}
+
+int16_t hu_hue_turn_in_range(int16_t shift, int32_t units, int16_t min_degrees, int16_t max_degrees) {
+    int32_t lo = (int32_t)min_degrees * HU_HUE_UNITS_PER_DEGREE;
+    int32_t hi = (int32_t)max_degrees * HU_HUE_UNITS_PER_DEGREE;
+    int32_t next;
+    if (full_range(min_degrees, max_degrees)) {
+        return hu_hue_turn(shift, units);
+    }
+    if (lo > hi) { /* a range crossing the +-180 wrap point (no species has one): round the wheel, kept inside */
+        return hu_hue_clamp(hu_hue_turn(hu_hue_clamp(shift, min_degrees, max_degrees), units), min_degrees,
+                            max_degrees);
+    }
+    next = hu_hue_signed(hu_hue_clamp(shift, min_degrees, max_degrees)) + units;
+    if (next > hi) next = hi;
+    if (next < lo) next = lo;
+    return (int16_t)next;
+}
+
+int16_t hu_hue_nudge(int16_t shift, int direction) {
+    return hu_hue_turn(shift, direction >= 0 ? HU_HUE_UNITS_PER_DEGREE : -HU_HUE_UNITS_PER_DEGREE);
+}
+
+int16_t hu_hue_nudge_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees) {
+    return hu_hue_turn_in_range(shift, direction >= 0 ? HU_HUE_UNITS_PER_DEGREE : -HU_HUE_UNITS_PER_DEGREE,
+                                min_degrees, max_degrees);
+}
+
+bool hu_hue_at_limit(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees) {
+    int16_t clamped;
+    if (full_range(min_degrees, max_degrees)) {
+        return false;
+    }
+    clamped = hu_hue_clamp(shift, min_degrees, max_degrees);
+    return hu_hue_signed(hu_hue_step_in_range(clamped, direction, min_degrees, max_degrees)) == hu_hue_signed(clamped);
+}
+
+bool hu_hue_crosses_step(int16_t from, int16_t to) {
+    return hu_hue_degrees(from) / 15 != hu_hue_degrees(to) / 15;
+}
+
+int32_t hu_hue_stick_step(float* carry, float stick_x) {
+    float t, d;
+    int32_t units;
+    if (stick_x == 0.0f) {
+        *carry = 0.0f;
+        return 0;
+    }
+    t = stick_x / HU_HUE_STICK_FULL;
+    if (t > 1.0f) t = 1.0f;
+    if (t < -1.0f) t = -1.0f;
+    d = t * (t < 0.0f ? -t : t) * HU_HUE_STICK_MAX_UNITS;
+    if (d > -1.0f && d < 1.0f) d = (d < 0.0f) ? -1.0f : 1.0f; /* never stalls inside the live range */
+    *carry += d;
+    units = (int32_t)*carry;
+    *carry -= (float)units;
+    return units;
+}
+
 typedef struct hue_entry {
     hu_hue_id id;
     int16_t shift;
