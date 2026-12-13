@@ -134,5 +134,65 @@ int main(void) {
         }
         hu_hue_store_free(s);
     }
+    /* the D-pad's one degree */
+    CHECK_EQ(hu_hue_nudge(0, 1), 64);
+    CHECK_EQ(hu_hue_nudge(0, -1), HU_HUE_FULL_TURN - 64);
+    CHECK_EQ(hu_hue_nudge(HU_HUE_FULL_TURN - 64, 1), 0);
+    CHECK_EQ(hu_hue_nudge(100, 1), 164); /* between whole degrees (the stick's): exactly one degree on */
+    CHECK_EQ(hu_hue_nudge(-1920, -1), HU_HUE_FULL_TURN - 1984);
+    CHECK_EQ(hu_hue_nudge_in_range(0, 1, -20, 15), 64);
+    CHECK_EQ(hu_hue_nudge_in_range(0, -1, -20, 15), -64);
+    CHECK_EQ(hu_hue_nudge_in_range(15 * 64, 1, -20, 15), 15 * 64); /* stays at the top */
+    CHECK_EQ(hu_hue_nudge_in_range(15 * 64 - 10, 1, -20, 15), 15 * 64); /* never past it */
+    CHECK_EQ(hu_hue_nudge_in_range(-20 * 64, -1, -20, 15), -20 * 64);
+    CHECK_EQ(hu_hue_nudge_in_range(HU_HUE_FULL_TURN - 64, -1, -20, 15), -128); /* 359 = -1 */
+    CHECK_EQ(hu_hue_nudge_in_range(120 * 64, -1, -20, 15), 14 * 64); /* outside: from the clamped 15 */
+    CHECK_EQ(hu_hue_nudge_in_range(0, -1, -180, 180), HU_HUE_FULL_TURN - 64); /* full turn: as hu_hue_nudge */
+    CHECK(hu_hue_in_range(hu_hue_nudge_in_range(170 * 64, 1, 170, -170), 170, -170));
+    CHECK_EQ(hu_hue_signed(hu_hue_nudge_in_range(180 * 64, 1, 170, -170)), -179 * 64);
+
+    /* turning by any number of units */
+    CHECK_EQ(hu_hue_turn(0, 10), 10);
+    CHECK_EQ(hu_hue_turn(5, -10), HU_HUE_FULL_TURN - 5);
+    CHECK_EQ(hu_hue_turn_in_range(0, 3 * 192, -20, 15), 9 * 64);
+    CHECK_EQ(hu_hue_turn_in_range(14 * 64, 192, -20, 15), 15 * 64); /* stops at the top */
+    CHECK_EQ(hu_hue_turn_in_range(HU_HUE_FULL_TURN - 19 * 64, -192, -20, 15), -20 * 64); /* 341 = -19, to -20 */
+    CHECK_EQ(hu_hue_turn_in_range(0, -100, -180, 180), HU_HUE_FULL_TURN - 100);
+
+    /* at an end of the range, compared as signed hues (a stored -20 reads back as 340) */
+    CHECK(hu_hue_at_limit(HU_HUE_FULL_TURN - 20 * 64, -1, -20, 15));
+    CHECK(!hu_hue_at_limit(HU_HUE_FULL_TURN - 20 * 64, 1, -20, 15));
+    CHECK(hu_hue_at_limit(15 * 64, 1, -20, 15));
+    CHECK(!hu_hue_at_limit(0, 1, -20, 15));
+    CHECK(hu_hue_at_limit(120 * 64, 1, -20, 15)); /* outside: drawn at the clamped top */
+    CHECK(!hu_hue_at_limit(0, 1, -180, 180));      /* full turn: never */
+    CHECK(hu_hue_at_limit(30 * 64, 1, 0, 30));      /* Abra's top */
+
+    CHECK(hu_hue_crosses_step(14 * 64, 15 * 64));
+    CHECK(!hu_hue_crosses_step(15 * 64, 29 * 64));
+    CHECK(hu_hue_crosses_step(64, HU_HUE_FULL_TURN - 64));
+
+    /* the stick's turn: none in the dead zone, at least a unit at the edge, 3 degrees at full tilt */
+    {
+        float carry = 0.0f;
+        int32_t sum = 0;
+        CHECK_EQ(hu_hue_stick_step(&carry, 0.0f), 0);
+        CHECK_EQ(hu_hue_stick_step(&carry, 1.0f), 1);
+        CHECK_EQ(hu_hue_stick_step(&carry, -1.0f), -1);
+        CHECK_EQ(hu_hue_stick_step(&carry, 64.0f), 192);
+        CHECK_EQ(hu_hue_stick_step(&carry, 100.0f), 192); /* past full tilt: the same */
+        CHECK_EQ(hu_hue_stick_step(&carry, -64.0f), -192);
+        /* half tilt: 48 units an update (a quarter of full, squared) */
+        hu_hue_stick_step(&carry, 0.0f);
+        CHECK_EQ(hu_hue_stick_step(&carry, 32.0f), 48);
+        /* a light touch: the carry adds up, 64 updates at 8 give 64 * 3 = 192 units */
+        hu_hue_stick_step(&carry, 0.0f);
+        for (int i = 0; i < 64; i++) sum += hu_hue_stick_step(&carry, 8.0f);
+        CHECK_EQ(sum, 192);
+        /* let go: the carry is dropped */
+        CHECK_EQ(hu_hue_stick_step(&carry, 0.0f), 0);
+        CHECK(carry == 0.0f);
+    }
+
     TEST_DONE();
 }
