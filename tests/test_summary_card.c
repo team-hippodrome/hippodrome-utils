@@ -180,5 +180,36 @@ int main(void) {
     CHECK_EQ(hu_type_color(HU_TYPE_FIRE).r, 240);
     CHECK_EQ(hu_type_color((hu_type)200).g, hu_type_color(HU_TYPE_UNKNOWN).g);
     CHECK(hu_type_text_color(HU_TYPE_DRAGON).r > hu_type_color(HU_TYPE_DRAGON).r);
+
+    /* Held item: cleared when a party Pokemon is set. */
+    {
+        hu_side it;
+        const uint16_t mv[HU_CARD_MOVES] = { 1, 2, 3, 4 };
+        hu_side_init(&it, 1, 1, HU_REVEAL_ALL);
+        it.cards[0].item = 146;
+        hu_side_set_mon(&it, 0, 25, 50, 100, 100, mv, 90, 0);
+        CHECK_EQ(it.cards[0].item, 0);
+    }
+
+    /* Fitting a name into its line. */
+    {
+        hu_text_fit f = hu_text_fit_line(90, 100, 1, 10, 10, 0);
+        CHECK_EQ(f.kind, HU_FIT_NONE);
+        f = hu_text_fit_line(104, 100, 2, 10, 10, 0); /* 4 over, 2 spaces of 10: each 2 narrower */
+        CHECK_EQ(f.kind, HU_FIT_SPACES);
+        CHECK(f.space_trim > 1.99f && f.space_trim < 2.01f);
+        f = hu_text_fit_line(108, 100, 1, 10, 10, 0); /* more than half the spaces: shrinks */
+        CHECK_EQ(f.kind, HU_FIT_SCALE);
+        CHECK(f.scale > 0.925f && f.scale < 0.926f);
+        f = hu_text_fit_line(140, 100, 3, 10, 10, 0.5); /* 40 over: scrolls 2 s each way after 0.75 s */
+        CHECK_EQ(f.kind, HU_FIT_SCROLL);
+        CHECK(f.offset == 0);
+        f = hu_text_fit_line(140, 100, 3, 10, 10, 0.75 + 1.0);
+        CHECK(f.offset > 19.99f && f.offset < 20.01f);
+        f = hu_text_fit_line(140, 100, 3, 10, 10, 2.75 + 0.5); /* resting at the end */
+        CHECK(f.offset > 39.99f);
+        f = hu_text_fit_line(140, 100, 3, 10, 10, 2.75 + 0.75 + 1.0); /* half way back */
+        CHECK(f.offset > 19.99f && f.offset < 20.01f);
+    }
     TEST_DONE();
 }
