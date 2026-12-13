@@ -172,7 +172,7 @@ Because the backend is a port choice, the font hook stays in each port and is no
 6. Plug in the ROM font backend for the three font calls.
 7. Add the Options toggle stored as a CVar, and a `PORT_SUBTITLE_TEST` style debug aid for headless checks.
 
-The Subtitles option can have three values
+The Subtitles option can have Two or three values
 - Off: No subtitles ever.
-- Non-native only: Only display subtitles where the game language is different from the announcer language.
+- Non-native only: Only display subtitles where the game language is different from the announcer language. (Stadium 1 only)
 - On: Always display subtitles. 

@@ -7,7 +7,8 @@ This adds an attribute of hue choice to all pokemon in the game. This attribute 
 The hue is chosen on the screen where the player picks the Pokémon they take into a cup or battle (bike, 2026-11-21):
 - Stadium 1 and Stadium 2: the Pokémon select screen before a cup or gym.
 - Stadium Zero, which only lets you pick Pokémon from your party: the entry screen (エントリーポケモンのせんたく), on both its party select and its rental select.
-- L / R step the hue by 15° on any Pokémon card there (a rental's card, or the card Z opens on a party row or a rental), and Z goes back to the nickname's hue. The analog stick can be moved left and right for fine grained control
+- L / R step the hue by 15° on any Pokémon card there (a rental's card, or the card Z opens on a party row or a rental), and Z goes back to the nickname's hue. 
+- The analog stick can be moved left and right for fine grained control. The D-pad can be used to move exactly one degree left or right (disabled in Stadium 2 when the Item selection menu is active).
 - In Stadium 2 only: press LZ to turn the Pokemon Shiny
 
 The choice is not offered on the party summary screen in Zero.
