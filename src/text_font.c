@@ -28,7 +28,7 @@ hu_glyph_style hu_glyph_style_for(int height, hu_glyph_style small_style) {
     if (height >= HU_GLYPH_OUTLINE_MIN_HEIGHT) {
         return HU_GLYPH_OUTLINE;
     }
-    return (small_style >= HU_GLYPH_PLAIN && small_style <= HU_GLYPH_BOLD) ? small_style : HU_GLYPH_BOLD;
+    return (small_style >= HU_GLYPH_PLAIN && small_style <= HU_GLYPH_EDGED) ? small_style : HU_GLYPH_BOLD;
 }
 
 void hu_glyph_free(hu_glyph* glyph) {
@@ -36,6 +36,46 @@ void hu_glyph_free(hu_glyph* glyph) {
         free(glyph->tex);
         memset(glyph, 0, sizeof *glyph);
     }
+}
+
+/* HU_GLYPH_EDGED from a plain glyph: a dark opaque texel on every side of each inked one that is not inked itself
+ * (IA8: intensity in the high nibble, alpha in the low one). A faint corner (alpha under 3 of 15) casts no edge. */
+static int add_edge(hu_glyph* g) {
+    const int w = g->draw_width + 2, tex_w = (w + 7) & ~7, h = g->height;
+    unsigned char* tex = calloc((size_t)tex_w * (size_t)h, 1);
+    if (tex == NULL) {
+        hu_glyph_free(g);
+        return 0;
+    }
+    for (int y = 0; y < h; y++) {
+        for (int x = 0; x < w; x++) {
+            int edge = 0, texel = 0;
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    const int sx = x + dx - 1, sy = y + dy;
+                    if (sx >= 0 && sy >= 0 && sy < h && sx < g->draw_width) {
+                        const int v = g->tex[sy * g->tex_width + sx];
+                        edge = imax(edge, v & 0xF);
+                        if (dx == 0 && dy == 0) texel = v;
+                    }
+                }
+            }
+            edge = edge >= 3 ? 0xF : 0;
+            const int a = texel & 0xF;
+            if (a != 0) {
+                /* the letter over its edge: its intensity scaled by its coverage, opaque where the edge is */
+                const int under = imax(a, edge);
+                tex[y * tex_w + x] = (unsigned char)((((texel >> 4) * a) / under) << 4 | under);
+            } else {
+                tex[y * tex_w + x] = (unsigned char)edge;
+            }
+        }
+    }
+    free(g->tex);
+    g->tex = tex;
+    g->tex_width = tex_w;
+    g->draw_width = w;
+    return 1;
 }
 
 /* ---- GNU Unifont ---- */
@@ -156,6 +196,9 @@ static int pixel(const hu_bitmap* b, int x, int y) {
  * that coverage, so the outline reads as dark like the games' glyphs. The plain styles keep the same size and
  * advance (the layout does not move) and are all white, like the games' small sets. */
 int hu_unifont_glyph(const hu_unifont* font, uint32_t cp, int height, hu_glyph_style style, hu_glyph* out) {
+    if (style == HU_GLYPH_EDGED) {
+        return hu_unifont_glyph(font, cp, height, HU_GLYPH_PLAIN, out) && add_edge(out);
+    }
     const hu_bitmap* b = find_bitmap(font, cp);
     memset(out, 0, sizeof *out);
     if (b == NULL || height <= 0 || height > HU_GLYPH_MAX_HEIGHT) {
@@ -277,6 +320,9 @@ int hu_pop_has(const hu_pop* font, uint32_t cp) {
  * maxima for each reach are built one step wider at a time (wider[k] = max(wider[k-1], x - k, x + k)). Same pixels as
  * testing the whole disc at each texel, which took 25-70 ms a glyph at 64 pixels. */
 int hu_pop_glyph(const hu_pop* font, uint32_t cp, int height, hu_glyph_style style, hu_glyph* out) {
+    if (style == HU_GLYPH_EDGED) {
+        return hu_pop_glyph(font, cp, height, HU_GLYPH_PLAIN, out) && add_edge(out);
+    }
     memset(out, 0, sizeof *out);
     if (font == NULL || height <= 0 || height > HU_GLYPH_MAX_HEIGHT) {
         return 0;

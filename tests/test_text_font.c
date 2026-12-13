@@ -46,6 +46,24 @@ int main(void) {
     CHECK_EQ(g.draw_width, 9);
     CHECK_EQ(g.tex_width, 16);
     hu_glyph_free(&g);
+    /* edged: plain two texels wider, the letter one to the right, a solid dark edge left of the ink, same advance */
+    {
+        hu_glyph plain, edged;
+        CHECK(hu_unifont_glyph(u, 'A', 18, HU_GLYPH_PLAIN, &plain));
+        CHECK(hu_unifont_glyph(u, 'A', 18, HU_GLYPH_EDGED, &edged));
+        CHECK_EQ(edged.draw_width, plain.draw_width + 2);
+        CHECK_EQ(edged.advance, plain.advance);
+        CHECK_EQ(edged.height, plain.height);
+        CHECK_EQ(edged.tex_width % 8, 0);
+        /* row 5 (Unifont row 4, 00011000): ink at plain x 4-5, so the edged ink at 5-6 and its edge at 4 */
+        CHECK_EQ(plain.tex[5 * plain.tex_width + 4] & 0xF, 0xF);
+        CHECK_EQ(edged.tex[5 * edged.tex_width + 5], plain.tex[5 * plain.tex_width + 4]);
+        CHECK_EQ(edged.tex[5 * edged.tex_width + 4], 0x0F);
+        CHECK_EQ(edged.tex[5 * edged.tex_width + 1], 0x00);
+        hu_glyph_free(&plain);
+        hu_glyph_free(&edged);
+    }
+    CHECK_EQ(hu_glyph_style_for(12, HU_GLYPH_EDGED), HU_GLYPH_EDGED);
     CHECK(!hu_unifont_glyph(u, 'B', 16, HU_GLYPH_OUTLINE, &g));
     CHECK(!hu_unifont_glyph(u, 'A', 0, HU_GLYPH_OUTLINE, &g));
     CHECK(!hu_unifont_glyph(u, 'A', HU_GLYPH_MAX_HEIGHT + 1, HU_GLYPH_OUTLINE, &g));
@@ -73,6 +91,15 @@ int main(void) {
     CHECK_EQ(g.height, 32);
     CHECK(g.draw_width > g.advance);
     hu_glyph_free(&g);
+    {
+        hu_glyph plain;
+        CHECK(hu_pop_glyph(p, 'A', 12, HU_GLYPH_PLAIN, &plain));
+        CHECK(hu_pop_glyph(p, 'A', 12, HU_GLYPH_EDGED, &g));
+        CHECK_EQ(g.draw_width, plain.draw_width + 2);
+        CHECK_EQ(g.advance, plain.advance);
+        hu_glyph_free(&plain);
+        hu_glyph_free(&g);
+    }
     hu_pop_free(p);
     CHECK(hu_pop_load("not a font at all", 17) == NULL);
     free(data);

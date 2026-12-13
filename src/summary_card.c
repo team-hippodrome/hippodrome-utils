@@ -1,5 +1,6 @@
 #include "hippodrome/summary_card.h"
 
+#include <math.h>
 #include <string.h>
 
 static hu_card* card_at(hu_side* side, int i) {
@@ -37,6 +38,7 @@ void hu_side_set_mon(hu_side* side, int i, uint8_t species, uint8_t level, uint1
     c->level = level;
     c->hp = hp;
     c->max_hp = max_hp;
+    c->item = 0;
     memcpy(c->moves, moves, sizeof(c->moves));
     c->speed = known_speed != 0 ? hu_speed_exact(known_speed) : hu_speed_initial(base_speed, level);
     c->transform_speed = c->speed;
@@ -351,4 +353,34 @@ hu_rgb hu_type_text_color(hu_type type) {
     c.g = (uint8_t)(c.g + (255 - c.g) * 2 / 5);
     c.b = (uint8_t)(c.b + (255 - c.b) * 2 / 5);
     return c;
+}
+
+hu_text_fit hu_text_fit_line(float text_width, float width, int spaces, float space_width, float size,
+                             double seconds) {
+    hu_text_fit fit = { HU_FIT_NONE, 1.0f, 0.0f, 0.0f };
+    const float overflow = text_width - width;
+
+    if (width <= 0 || overflow <= 0) {
+        return fit;
+    }
+    if (overflow > width * 0.10f) {
+        const double travel = size > 0 ? overflow / (size * 2.0) : 1.0;
+        const double leg = HU_TEXT_FIT_HOLD + travel;
+        double phase = fmod(seconds, 2 * leg), progress;
+        if (phase < 0) {
+            phase += 2 * leg;
+        }
+        progress = (fmod(phase, leg) - HU_TEXT_FIT_HOLD) / travel;
+        progress = progress < 0 ? 0 : (progress > 1 ? 1 : progress);
+        fit.kind = HU_FIT_SCROLL;
+        fit.offset = overflow * (float)(phase < leg ? progress : 1.0 - progress);
+    } else if (spaces > 0 && overflow <= spaces * space_width * 0.5f) {
+        /* slightly tighter word spacing reads better than a smaller size */
+        fit.kind = HU_FIT_SPACES;
+        fit.space_trim = overflow / spaces;
+    } else {
+        fit.kind = HU_FIT_SCALE;
+        fit.scale = width / text_width;
+    }
+    return fit;
 }
