@@ -110,6 +110,28 @@ int16_t hu_hue_step_in_range(int16_t shift, int direction, int16_t min_degrees, 
     return (int16_t)next;
 }
 
+int16_t hu_hue_nudge(int16_t shift, int direction) {
+    return (int16_t)wrap((int32_t)shift + (direction >= 0 ? HU_HUE_UNITS_PER_DEGREE : -HU_HUE_UNITS_PER_DEGREE));
+}
+
+int16_t hu_hue_nudge_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees) {
+    int32_t lo = (int32_t)min_degrees * HU_HUE_UNITS_PER_DEGREE;
+    int32_t hi = (int32_t)max_degrees * HU_HUE_UNITS_PER_DEGREE;
+    int32_t next;
+    if (full_range(min_degrees, max_degrees)) {
+        return hu_hue_nudge(shift, direction);
+    }
+    if (lo > hi) { /* a range crossing the +-180 wrap point (no species has one): round the wheel, kept inside */
+        return hu_hue_clamp(hu_hue_nudge(hu_hue_clamp(shift, min_degrees, max_degrees), direction), min_degrees,
+                            max_degrees);
+    }
+    next = hu_hue_signed(hu_hue_clamp(shift, min_degrees, max_degrees)) +
+           (direction >= 0 ? HU_HUE_UNITS_PER_DEGREE : -HU_HUE_UNITS_PER_DEGREE);
+    if (next > hi) next = hi;
+    if (next < lo) next = lo;
+    return (int16_t)next;
+}
+
 typedef struct hue_entry {
     hu_hue_id id;
     int16_t shift;

@@ -134,5 +134,22 @@ int main(void) {
         }
         hu_hue_store_free(s);
     }
+    /* the D-pad's one degree */
+    CHECK_EQ(hu_hue_nudge(0, 1), 64);
+    CHECK_EQ(hu_hue_nudge(0, -1), HU_HUE_FULL_TURN - 64);
+    CHECK_EQ(hu_hue_nudge(HU_HUE_FULL_TURN - 64, 1), 0);
+    CHECK_EQ(hu_hue_nudge(100, 1), 164); /* between whole degrees (the stick's): exactly one degree on */
+    CHECK_EQ(hu_hue_nudge(-1920, -1), HU_HUE_FULL_TURN - 1984);
+    CHECK_EQ(hu_hue_nudge_in_range(0, 1, -20, 15), 64);
+    CHECK_EQ(hu_hue_nudge_in_range(0, -1, -20, 15), -64);
+    CHECK_EQ(hu_hue_nudge_in_range(15 * 64, 1, -20, 15), 15 * 64); /* stays at the top */
+    CHECK_EQ(hu_hue_nudge_in_range(15 * 64 - 10, 1, -20, 15), 15 * 64); /* never past it */
+    CHECK_EQ(hu_hue_nudge_in_range(-20 * 64, -1, -20, 15), -20 * 64);
+    CHECK_EQ(hu_hue_nudge_in_range(HU_HUE_FULL_TURN - 64, -1, -20, 15), -128); /* 359 = -1 */
+    CHECK_EQ(hu_hue_nudge_in_range(120 * 64, -1, -20, 15), 14 * 64); /* outside: from the clamped 15 */
+    CHECK_EQ(hu_hue_nudge_in_range(0, -1, -180, 180), HU_HUE_FULL_TURN - 64); /* full turn: as hu_hue_nudge */
+    CHECK(hu_hue_in_range(hu_hue_nudge_in_range(170 * 64, 1, 170, -170), 170, -170));
+    CHECK_EQ(hu_hue_signed(hu_hue_nudge_in_range(180 * 64, 1, 170, -170)), -179 * 64);
+
     TEST_DONE();
 }

@@ -59,6 +59,11 @@ int16_t hu_hue_clamp(int16_t shift, int16_t min_degrees, int16_t max_degrees);
 /* hu_hue_step inside the range: the picker's steps (0 and every HU_HUE_STEP) that lie in it plus its two ends, without
  * going round the wheel; at an end it stays there. A hue outside the range starts from its hu_hue_clamp. */
 int16_t hu_hue_step_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees);
+/* The D-pad's fine step: exactly one degree from `shift` in `direction` (+1 / -1), round the wheel (0..FULL_TURN). */
+int16_t hu_hue_nudge(int16_t shift, int direction);
+/* hu_hue_nudge inside the range: a signed hue that stops at the range's ends instead of going round. A hue outside the
+ * range starts from its hu_hue_clamp. A range of a full turn behaves as hu_hue_nudge. */
+int16_t hu_hue_nudge_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees);
 
 typedef struct hu_hue_store hu_hue_store;
 
