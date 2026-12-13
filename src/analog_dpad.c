@@ -1,45 +1,63 @@
 #include "hippodrome/analog_dpad.h"
 
-static int iabs(int v) {
-    return v < 0 ? -v : v;
-}
-
 void hu_analog_dpad_reset(hu_analog_dpad* s) {
     s->held = HU_DPAD_NONE;
 }
 
-/* The direction the stick points at most (ties go to the vertical one, which menus use most). */
-static enum hu_dpad_dir dominant(int x, int y) {
-    if (iabs(y) >= iabs(x)) {
-        return y > 0 ? HU_DPAD_UP : HU_DPAD_DOWN;
+/* One axis: `v` along it, `neg` / `pos` its two directions. Held past the release threshold, pressed past the press
+ * one; a flick straight across goes to the other side at once. */
+static unsigned axis(unsigned held, int v, unsigned neg, unsigned pos) {
+    unsigned now = held & (neg | pos);
+    if (now == pos && v >= HU_ANALOG_DPAD_RELEASE) {
+        return pos;
     }
-    return x > 0 ? HU_DPAD_RIGHT : HU_DPAD_LEFT;
+    if (now == neg && v <= -HU_ANALOG_DPAD_RELEASE) {
+        return neg;
+    }
+    if (v >= HU_ANALOG_DPAD_PRESS) {
+        return pos;
+    }
+    if (v <= -HU_ANALOG_DPAD_PRESS) {
+        return neg;
+    }
+    return HU_DPAD_NONE;
 }
 
-/* True while the stick still points `dir`'s way: on its side of the centre and within about 55 degrees of its axis
- * (the 45 degree diagonal plus a margin), so turning slightly past a diagonal keeps the held direction. */
-static int still_points(enum hu_dpad_dir dir, int x, int y) {
-    int along, across;
-    switch (dir) {
-        case HU_DPAD_UP: along = y; across = x; break;
-        case HU_DPAD_DOWN: along = -y; across = x; break;
-        case HU_DPAD_LEFT: along = -x; across = y; break;
-        case HU_DPAD_RIGHT: along = x; across = y; break;
-        default: return 0;
-    }
-    return along > 0 && along * 10 >= iabs(across) * 7; /* tan(55 deg) ~ 1.43 = 10 / 7 */
+unsigned hu_analog_dpad_update(hu_analog_dpad* s, int x, int y) {
+    unsigned held = s->held;
+    held = axis(held, x, HU_DPAD_LEFT, HU_DPAD_RIGHT) | axis(held, y, HU_DPAD_DOWN, HU_DPAD_UP);
+    s->held = (uint8_t)held;
+    return held;
 }
 
-enum hu_dpad_dir hu_analog_dpad_update(hu_analog_dpad* s, int x, int y) {
-    long mag2 = (long)x * x + (long)y * y;
-    if (s->held != HU_DPAD_NONE) {
-        if (mag2 < (long)HU_ANALOG_DPAD_RELEASE * HU_ANALOG_DPAD_RELEASE) {
-            s->held = HU_DPAD_NONE;
-        } else if (!still_points((enum hu_dpad_dir)s->held, x, y)) {
-            s->held = (uint8_t)dominant(x, y);
-        }
-    } else if (mag2 >= (long)HU_ANALOG_DPAD_PRESS * HU_ANALOG_DPAD_PRESS) {
-        s->held = (uint8_t)dominant(x, y);
+unsigned hu_dpad_on_axes(int axes) {
+    return ((axes & HU_STICK_X) ? (HU_DPAD_LEFT | HU_DPAD_RIGHT) : 0u) |
+           ((axes & HU_STICK_Y) ? (HU_DPAD_UP | HU_DPAD_DOWN) : 0u);
+}
+
+void hu_stick_claim(hu_input_claims* c, int axes) {
+    if (axes & HU_STICK_X) c->stick[0] = HU_CLAIM_READS;
+    if (axes & HU_STICK_Y) c->stick[1] = HU_CLAIM_READS;
+}
+
+void hu_lz_claim(hu_input_claims* c) {
+    c->lz = HU_CLAIM_READS;
+}
+
+hu_input_read hu_input_claims_read(hu_input_claims* c) {
+    hu_input_read r;
+    r.dpad_axes = HU_STICK_XY;
+    if (c->stick[0] > 0) {
+        c->stick[0]--;
+        r.dpad_axes &= (uint8_t)~HU_STICK_X;
     }
-    return (enum hu_dpad_dir)s->held;
+    if (c->stick[1] > 0) {
+        c->stick[1]--;
+        r.dpad_axes &= (uint8_t)~HU_STICK_Y;
+    }
+    r.lz_claimed = c->lz > 0;
+    if (c->lz > 0) {
+        c->lz--;
+    }
+    return r;
 }
