@@ -31,7 +31,13 @@ extern "C" {
 typedef enum hu_glyph_style {
     HU_GLYPH_PLAIN = 0,
     HU_GLYPH_OUTLINE = 1,
-    HU_GLYPH_BOLD = 2
+    HU_GLYPH_BOLD = 2,
+    /* Plain with a solid dark one-pixel edge all round (the eight neighbours of each inked texel), like the games'
+     * small letters on their translucent boxes: plain white alone was hard to read there, an outline at 10-12 pixels
+     * ate the fill and bold filled an 'm' into a block. Two texels wider than plain, the letter one texel to the
+     * right, the same advance (the layout does not move); the edge above the first row and under the last is cut.
+     * Moved from Diaulos's src/port/text_glyphs.cpp. */
+    HU_GLYPH_EDGED = 3
 } hu_glyph_style;
 
 /* Below this height the games' font sets have no outline. */
@@ -40,7 +46,7 @@ typedef enum hu_glyph_style {
 #define HU_GLYPH_MAX_HEIGHT 64
 
 /* The style for text `height` pixels tall: outlined from HU_GLYPH_OUTLINE_MIN_HEIGHT up, else `small_style` (the
- * port's setting; Plethron's "Small text" defaults to HU_GLYPH_BOLD). */
+ * port's setting; Plethron's "Small text" defaults to HU_GLYPH_BOLD, Diaulos draws HU_GLYPH_EDGED). */
 hu_glyph_style hu_glyph_style_for(int height, hu_glyph_style small_style);
 
 /* One built glyph: `height` rows of `tex_width` IA8 texels (a multiple of 8), of which `draw_width` are drawn; the pen

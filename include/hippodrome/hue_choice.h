@@ -59,6 +59,29 @@ int16_t hu_hue_clamp(int16_t shift, int16_t min_degrees, int16_t max_degrees);
 /* hu_hue_step inside the range: the picker's steps (0 and every HU_HUE_STEP) that lie in it plus its two ends, without
  * going round the wheel; at an end it stays there. A hue outside the range starts from its hu_hue_clamp. */
 int16_t hu_hue_step_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees);
+/* The D-pad's fine step: exactly one degree from `shift` in `direction` (+1 / -1), round the wheel (0..FULL_TURN). */
+int16_t hu_hue_nudge(int16_t shift, int direction);
+/* hu_hue_nudge inside the range: a signed hue that stops at the range's ends instead of going round. A hue outside the
+ * range starts from its hu_hue_clamp. A range of a full turn behaves as hu_hue_nudge. */
+int16_t hu_hue_nudge_in_range(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees);
+/* hu_hue_nudge by any number of units (1/64 degree, either sign): `shift` + `units`, round the wheel / inside the range
+ * (as hu_hue_nudge_in_range). The stick's smooth turn uses these. */
+int16_t hu_hue_turn(int16_t shift, int32_t units);
+int16_t hu_hue_turn_in_range(int16_t shift, int32_t units, int16_t min_degrees, int16_t max_degrees);
+/* True when the picker cannot go further from `shift` in `direction` (+1 / -1) inside the range: it is at that end
+ * (compared as signed hues, so a hue stored as 340 is -20). Always false for a full-turn range. For dimming the
+ * picker's L / R keys and buzzing at an end. */
+bool hu_hue_at_limit(int16_t shift, int direction, int16_t min_degrees, int16_t max_degrees);
+/* True when going from `from` to `to` crosses one of the picker's 15 degree steps (a tick while the stick turns). */
+bool hu_hue_crosses_step(int16_t from, int16_t to);
+
+/* The stick's smooth turn: `stick_x` is the game's dead-zoned stick (0 when inside the dead zone, up to
+ * HU_HUE_STICK_FULL at full tilt). Returns the units (1/64 degree) to turn the hue by at this update: from 1 at the edge
+ * of the dead zone to HU_HUE_STICK_MAX_UNITS (3 degrees) at full tilt, squared so a light touch lands on single degrees.
+ * `*carry` keeps the part of a unit not given yet (start it at 0; it is reset when the stick is let go). */
+#define HU_HUE_STICK_FULL 64.0f
+#define HU_HUE_STICK_MAX_UNITS 192.0f
+int32_t hu_hue_stick_step(float* carry, float stick_x);
 
 typedef struct hu_hue_store hu_hue_store;
 

@@ -15,7 +15,8 @@ port has to provide and the parts that carry over unchanged. Source files named 
 | Line identity | effect id in the announcer bank (JIKKYOU.WBK, effect table `D_800B41A8`) | yes: what uniquely names a line |
 | "Still playing?" query | `Audio_QueueSetMonoOutputCommand(handle)` (nonzero while the sound plays) | yes |
 | Text | rows `SUBTITLE_ANNOUNCER_<id>` in the translation tables | format shared, rows per game |
-| Timing, wrapping, box | `game/src/subtitles.c` | no |
+| Timing, wrapping | `hippodrome/subtitles.h` (`hu_subtitle_timer_*`, `hu_subtitle_wrap*`) | no: shared code |
+| Box | `game/src/subtitles.c` | no |
 | Draw hook | end of `StageLoader_SetupFrame` (`game/src/stage_loader.c`) | yes: the game's end-of-frame |
 | Glyphs | `Port_Font_*` over `hippodrome/text_font.h` (Unifont, or Pop) | **pluggable**: Stadion uses its ROM font |
 | Toggle | Options row "Subtitles", stored as CVar `gPort.Subtitles` | menu placement per game |

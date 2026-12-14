@@ -54,6 +54,9 @@ typedef struct hu_card {
     uint8_t status; /* hu_status */
     uint16_t hp;
     uint16_t max_hp;
+    /* The held item once the viewer knows it (the game's own item id), 0 for none or not known yet. Gen 1 has no held
+     * items: Plethron and Stadion leave it 0. hu_side_set_mon clears it. */
+    uint16_t item;
     uint16_t moves[HU_CARD_MOVES]; /* 16-bit ids: custom moves from mods fit */
     uint8_t revealed; /* bit per move slot the viewer may see */
     uint8_t flags;    /* enum hu_card_flags */
@@ -181,6 +184,32 @@ typedef enum hu_type {
 hu_rgb hu_type_color(hu_type type);
 /* The same colour lightened so text in it reads on a dark card. */
 hu_rgb hu_type_text_color(hu_type type);
+
+/* ---- fitting a name into its line ---- */
+
+typedef enum hu_text_fit_kind {
+    HU_FIT_NONE = 0,   /* it fits: drawn as it is */
+    HU_FIT_SPACES = 1, /* drawn word by word, each space `space_trim` narrower */
+    HU_FIT_SCALE = 2,  /* drawn `scale` times the line's text size (at most 10% smaller) */
+    HU_FIT_SCROLL = 3, /* drawn at full size, `offset` to the left, clipped to the line */
+} hu_text_fit_kind;
+
+typedef struct hu_text_fit {
+    hu_text_fit_kind kind;
+    float scale;      /* the text size factor (1 but for HU_FIT_SCALE) */
+    float space_trim; /* how much narrower each space is (HU_FIT_SPACES) */
+    float offset;     /* how far the text is moved left (HU_FIT_SCROLL) */
+} hu_text_fit;
+
+/* Seconds a scrolling name rests at each end, so both its start and its end can be read. */
+#define HU_TEXT_FIT_HOLD 0.75
+/* How a name `text_width` wide (at the line's text size `size`) fits a line `width` wide, the way the summary cards
+ * draw move and item names: up to 10% too wide, the spaces are tightened (by at most half a space each, `spaces`
+ * spaces `space_width` wide) or else the text shrinks; past that the name scrolls back and forth, `size` * 2 units a
+ * second, resting HU_TEXT_FIT_HOLD seconds at each end. `seconds`: the port's clock (the scroll's phase). Every width
+ * in one unit, whatever the port's renderer measures in. */
+hu_text_fit hu_text_fit_line(float text_width, float width, int spaces, float space_width, float size,
+                             double seconds);
 
 typedef enum hu_hp_band { HU_HP_GREEN = 0, HU_HP_YELLOW = 1, HU_HP_RED = 2 } hu_hp_band;
 /* The Game Boy's HP bar colours: green above about 56% (27 of 48 pixels), yellow down to about 21% (10 of 48), then
