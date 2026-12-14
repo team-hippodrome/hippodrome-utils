@@ -2,7 +2,7 @@
 """Writes assets/font/pop_subset.ttf: the prototype "Plethron Pop" font for translated text, an option next to the
 default GNU Unifont glyphs (Port_Font in hippodrome/text_font.h; Plethron's "Text font" setting).
 
-Goal (Julius, 2026-11-18): something with the 90s "cool but cartoony" feel of Stadium Zero's own kana font instead of
+Goal (bike, 2026-11-18): something with the 90s "cool but cartoony" feel of Stadium Zero's own kana font instead of
 Unifont's plain pixel shapes, monospaced so the port's layout and label fitting behave the same. The runtime gives
 every glyph the game font's white fill, one-pixel dark outline and two-cycle shading, so this file only holds shapes:
 
