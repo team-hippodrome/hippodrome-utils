@@ -173,6 +173,6 @@ Because the backend is a port choice, the font hook stays in each port and is no
 7. Add the Options toggle stored as a CVar, and a `PORT_SUBTITLE_TEST` style debug aid for headless checks.
 
 The Subtitles option can have Two or three values
-- Off: No subtitles ever.
-- Non-native only: Only display subtitles where the game language is different from the announcer language. (Stadium 1 only)
-- On: Always display subtitles. 
+- Off: No subtitles ever. (Default in Stadium 2)
+- Non-native only: Only display subtitles where the game language is different from the announcer language. (Stadium 1 only, default in Stadium 1)
+- On: Always display subtitles. (Default in Stadium Zero)
