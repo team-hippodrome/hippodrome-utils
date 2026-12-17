@@ -37,8 +37,25 @@ The Mystery Gift rolls keep the **top 8 bits** of the same generator instead of 
 generator of this kind depend on the whole state and repeat only every 2^32 steps. Nothing else changes: the same
 generator, seed, number of rolls, thresholds, Trainer ID bits and gift tables. Every gift becomes reachable at the rates
 the thresholds were written for (Bulbapedia's "theoretical" column): items about 90.2% / 7.9% / 1.5% / 0.4%, and
-decorations about 85.9% / 10.1% / 2.8% / 1.1%. The very rare 1.1% splits into about 0.47% Big Lapras or Surf Pikachu
-Doll, 0.35% Tentacool Doll, and 0.35% Tentacool Doll or Pikachu Bed.
+decorations about 85.9% / 10.1% / 2.8% / 1.1%.
+
+## The Unown Doll
+
+The original game's list of Mystery Gift decorations contains the Unown Doll (between the Pikachu Bed and the Tentacool
+Doll, as in Gold, Silver and Crystal's own list), but no roll ever picks it. With this enhancement it joins the very rare
+decorations at about 1 pick in 256, and the very rare tier's 4th roll is split again with the other gifts kept in their
+original proportions (77 / 77 / 102):
+
+| 4th roll | Gift | Overall rate (approx.) |
+|---|---|---|
+| 190-255 | Big Lapras or Surf Pikachu Doll (Trainer ID bit 7) | 0.29% |
+| 100-189 | Unown Doll | 0.39% (1 in 256) |
+| 50-99 | Tentacool Doll | 0.22% |
+| 0-49 | Tentacool Doll, or the Pikachu Bed once Round 2 is unlocked | 0.22% |
+
+Of the two picks a visit rolls, the Unown Doll is sent to the Game Boy game like any other decoration. The other pick is
+the decoration the girl keeps, and Stadium 2's save only has room for the original 36 of those, so when that pick lands
+on the Unown Doll she takes the pick's item instead, as she does with a decoration she already has.
 
 Only Mystery Gift changes. The same generator also seeds battles, the Pokémon Quiz, mini-games and other parts of the
 game, so replacing it everywhere would change those too. Replacing it with a different generator only for Mystery Gift
@@ -57,6 +74,9 @@ with an emulator running the original game.
   (`func_81C002E4`, stored in `D_81C00972` and `D_81C00976`) through `MysteryGift_RollItemIndex` and
   `MysteryGift_RollDecorationIndex`. Decoration indices 34 (Pikachu Bed, Round 2) and 36 (Tentacool Doll) of
   `D_81C008C4` are the unreachable ones.
+- Unown Doll: decoration index 35 of `D_81C008C4`, reward 0x124. Stadium 2's name and rank tables in fragment 40
+  (`D_88B05CF8`, `D_88B05C68`) stop at 0x123: give 0x124 the name text 52 of table 0x3C ("UNOWN DOLL", the label My
+  Room's own Unown Doll entry uses), and skip it in `MysteryGift_SelectReward` (the girl's 36-slot collection).
 - Fix: in those three functions, read every roll as `(u8)(func_8003570C() >> 24)` in place of `(u8)func_8003570C()`.
   Keep the number of calls the same. `MysteryGift_BuildTeam`'s `func_8003570C() % 3` already uses every bit and stays
   as it is.
