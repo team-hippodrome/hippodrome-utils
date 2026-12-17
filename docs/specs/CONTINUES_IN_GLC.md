@@ -233,7 +233,7 @@ Balanced changes only the 4th Cup:
 - In both rounds, the Stat Exp. and DVs of all eight leaders, Blue included, are at Elite 4 levels, using Lance's values. In Round 1 that is 30720 Stat Exp. (33280 for the first Pokemon) and DVs Def 5, Spe 4, Spc 5. In Round 2 it is 46080 Stat Exp. and DVs Def 10, Spe 9, Spc 10. Each Pokemon keeps its own Attack DV, which sets its gender and its Hidden Power.
 - Red is unchanged, including his Stat Exp. and DVs.
 
-Replacements (Round 1 slot replaced -> newcomer; the same teams are used in Round 2):
+Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
 
 |Leader|Replaced|Newcomer|Appearance|
 |---|---|---|---|
