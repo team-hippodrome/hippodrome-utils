@@ -218,6 +218,121 @@ Covers the Kanto Gym Leaders, who use their own graphics. Trainers are fought in
 
 Also Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
 
+#### Kanto Cup Difficulty
+
+In Round 2, the Kanto Gym Leaders carry more Stat Exp. than the Elite 4 (48640-53760 against 38400-46080), and the player's rentals never improve (the castle uses the Poke Cup rental table in both rounds). That makes the 4th Cup harder than the 5th Cup's Elite 4 and Lance, even though the Kanto Gym Leaders come earlier.
+
+When "Cup" is selected, the Launcher shows a second option under it, "Kanto Cup difficulty," with the choices "Raw" and "Balanced." It is set to "Balanced" by default: these fights were never meant to be played back to back.
+
+The description of the option should say:
+> "Raw" keeps the Kanto Gym Leaders' teams as they are. "Balanced" makes the Kanto Gym Leaders use Pokemon of their own type and gives them Stat Exp. and DVs at Elite 4 levels, so the 4th Cup is no harder than the 5th.
+
+Balanced changes only the 4th Cup:
+- In Round 1, every Kanto Gym Leader except Blue uses only Pokemon that share their speciality type. Pokemon that already share it keep their movesets, items and slots. Each one that does not is replaced by a Pokemon from that leader's anime, manga or game appearances that shares the type. The newcomer takes the slot, keeps the replaced Pokemon's held item when that still obeys the item clause, and gets a moveset that the game's legality check accepts.
+- In Round 2, every Kanto Gym Leader except Blue uses their Raw Round 1 team. Blue keeps his Round 2 team. Each leader keeps their own Round 2 COM AI profile.
+- In both rounds, the Stat Exp. and DVs of all eight leaders, Blue included, are at Elite 4 levels, using Lance's values. In Round 1 that is 30720 Stat Exp. (33280 for the first Pokemon) and DVs Def 5, Spe 4, Spc 5. In Round 2 it is 46080 Stat Exp. and DVs Def 10, Spe 9, Spc 10. Each Pokemon keeps its own Attack DV, which sets its gender and its Hidden Power.
+- Red is unchanged, including his Stat Exp. and DVs.
+
+Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
+
+|Leader|Replaced|Newcomer|Appearance|
+|---|---|---|---|
+|Lt. Surge|Porygon|Pikachu|Red/Blue (Surge's Pikachu)|
+|Sabrina|Wigglytuff|Kadabra|Red/Blue, anime|
+|Sabrina|Furret|Espeon|Gold/Silver|
+|Misty|Togetic|Lapras|Gold/Silver|
+|Misty|Sunflora|Seaking|anime (Goldeen)|
+|Erika|Chansey|Victreebel|Red/Blue, Gold/Silver|
+|Erika|Vaporeon|Vileplume|Red/Blue|
+|Janine|Stantler|Venomoth|Gold/Silver|
+|Janine|Gligar|Muk|Koga's in Red/Blue; Janine's Round 2 team in Stadium 2|
+|Brock|Pinsir|Rhydon|Gold/Silver (Rhyhorn); Brock's Round 2 team in Stadium 2|
+|Brock|Forretress|Sudowoodo|anime (Diamond and Pearl)|
+|Blaine|Parasect|Magmar|Gold/Silver, anime|
+|Blaine|Octillery|Arcanine|Red/Blue|
+
+```
+Pikachu @ Light Ball
+- Thunderbolt
+- Quick Attack
+- Agility
+- Thunder Wave
+
+Kadabra @ Quick Claw
+- Psychic
+- ThunderPunch
+- Recover
+- Reflect
+
+Espeon @ Miracleberry
+- Psychic
+- Bite
+- Swift
+- Quick Attack
+
+Lapras @ PRZCureBerry
+- Surf
+- Ice Beam
+- Body Slam
+- Rain Dance
+
+Seaking @ Scope Lens
+- Waterfall
+- Horn Attack
+- Agility
+- Rain Dance
+
+Victreebel @ Bitter Berry
+- Razor Leaf
+- Sleep Powder
+- Sludge Bomb
+- Swords Dance
+
+Vileplume @ Scope Lens
+- Petal Dance
+- Acid
+- Stun Spore
+- Moonlight
+
+Venomoth @ Scope Lens
+- Psybeam
+- Supersonic
+- Toxic
+- Sludge Bomb
+
+Muk @ PRZCureBerry
+- Sludge Bomb
+- Attract
+- Toxic
+- Fire Punch
+
+Rhydon @ Focus Band
+- Rock Slide
+- Stomp
+- Horn Attack
+- Earthquake
+
+Sudowoodo @ Mint Berry
+- Rock Throw
+- Low Kick
+- Mimic
+- Selfdestruct
+
+Magmar @ Quick Claw
+- Fire Blast
+- ThunderPunch
+- Confuse Ray
+- Sunny Day
+
+Arcanine @ Focus Band
+- Flamethrower
+- Crunch
+- ExtremeSpeed
+- Sunny Day
+```
+
+Item clause: Erika's Victreebel cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry. Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry. Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
+
 #### 5th Cup
 
 Plays the Elite 4 intro cutscene upon being unlocked.
