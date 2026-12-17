@@ -222,7 +222,7 @@ Also Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but doe
 
 In Round 2, the Kanto Gym Leaders carry more Stat Exp. than the Elite 4 (48640-53760 against 38400-46080), and the player's rentals never improve (the castle uses the Poke Cup rental table in both rounds). That makes the 4th Cup harder than the 5th Cup's Elite 4 and Lance, even though the Kanto Gym Leaders come earlier.
 
-When "Cup" is selected, the Launcher shows a second option under it, "Kanto Cup difficulty," with the choices "Raw" and "Balanced." It is set to "Raw" by default.
+When "Cup" is selected, the Launcher shows a second option under it, "Kanto Cup difficulty," with the choices "Raw" and "Balanced." It is set to "Balanced" by default: these fights were never meant to be played back to back.
 
 The description of the option should say:
 > "Raw" keeps the Kanto Gym Leaders' teams as they are. "Balanced" makes the Kanto Gym Leaders use Pokemon of their own type and gives them Stat Exp. and DVs at Elite 4 levels, so the 4th Cup is no harder than the 5th.
