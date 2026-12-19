@@ -215,7 +215,7 @@ Covers the Kanto Gym Leaders, who use their own graphics. Trainers are fought in
 5. Sabrina
 6. Janine
 7. Blaine
-
+8. Blue
 
 Also Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
 
@@ -252,7 +252,7 @@ Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
 |Brock|Forretress|Sudowoodo|anime (Diamond and Pearl)|
 |Blaine|Parasect|Magmar|Gold/Silver, anime|
 |Blaine|Octillery|Arcanine|Red/Blue|
-|Blue|Pidgeot|Venasaur|Possible Starter pick, Pidgeot moved to Round 2 team|
+|Blue|Pidgeot|Venusaur|Possible Starter pick, Pidgeot moved to Round 2 team|
 |Blue|Exeggutor|Jolteon|Possible evolution in Yellow, Exeggutor moved to Round 2 team|
 
 ```
