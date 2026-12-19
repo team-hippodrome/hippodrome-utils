@@ -207,6 +207,7 @@ Plays the Kanto GLC unlock cutscene upon being beaten.
 
 Covers the Kanto Gym Leaders, who use their own graphics. Trainers are fought in their respective arenas.
 
+
 1. Brock
 2. Misty
 3. Lt. Surge
@@ -214,7 +215,7 @@ Covers the Kanto Gym Leaders, who use their own graphics. Trainers are fought in
 5. Sabrina
 6. Janine
 7. Blaine
-8. Blue
+
 
 Also Plays the Kanto Gym Leader Castle clear cutscene upon being beaten, but does not register the GLC as complete.
 
@@ -229,7 +230,8 @@ The description of the option should say:
 
 Balanced changes only the 4th Cup:
 - In Round 1, every Kanto Gym Leader except Blue uses only Pokemon that share their speciality type. Pokemon that already share it keep their movesets, items and slots. Each one that does not is replaced by a Pokemon from that leader's anime, manga or game appearances that shares the type. The newcomer takes the slot, keeps the replaced Pokemon's held item when that still obeys the item clause, and gets a moveset that the game's legality check accepts.
-- In Round 2, every Kanto Gym Leader except Blue uses their Raw Round 1 team. Blue keeps his Round 2 team. Each leader keeps their own Round 2 COM AI profile.
+- In Round 2, every Kanto Gym Leader except Blue uses their Raw Round 1 team. Each leader keeps their own Round 2 COM AI profile.
+- Blue has new teams detailed below based on repeating the types of the other Kanto leaders. In Round 2 he also represents the types of the first 5 Johto leaders.
 - In both rounds, the Stat Exp. and DVs of all eight leaders, Blue included, are at Elite 4 levels, using Lance's values. In Round 1 that is 30720 Stat Exp. (33280 for the first Pokemon) and DVs Def 5, Spe 4, Spc 5. In Round 2 it is 46080 Stat Exp. and DVs Def 10, Spe 9, Spc 10. Each Pokemon keeps its own Attack DV, which sets its gender and its Hidden Power.
 - Red is unchanged, including his Stat Exp. and DVs.
 
@@ -250,6 +252,8 @@ Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
 |Brock|Forretress|Sudowoodo|anime (Diamond and Pearl)|
 |Blaine|Parasect|Magmar|Gold/Silver, anime|
 |Blaine|Octillery|Arcanine|Red/Blue|
+|Blue|Pidgeot|Venasaur|Possible Starter pick, Pidgeot moved to Round 2 team|
+|Blue|Exeggutor|Jolteon|Possible evolution in Yellow, Exeggutor moved to Round 2 team|
 
 ```
 Pikachu @ Light Ball
@@ -329,9 +333,62 @@ Arcanine @ Focus Band
 - Bite
 - Agility
 - Sunny Day
+
+Venusaur @ Quick Claw  
+- Giga Drain  
+- Light Screen  
+- Toxic  
+- Leech Seed  
+
+Jolteon @ PRZ Cure Berry  
+- Roar  
+- Mimic  
+- Shadow Ball  
+- Thunderbolt 
 ```
 
 Item clause: Erika's Victreebel cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry. Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry. Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
+
+##### Blue Round 2 Team
+```
+Exeggutor @ Quick Claw  
+- Giga Drain  
+- Sludge Bomb  
+- Sleep Powder  
+- Psychic  
+
+Lanturn @ Miracle Berry  
+- Thunderbolt  
+- Thunder Wave  
+- Ice Beam  
+- Surf  
+
+Magcargo @ Leftovers  
+- Flamethrower  
+- Rock Slide  
+- Earthquake  
+- Toxic  
+
+Pidgeot @ PRZ Cure Berry  
+DVs: 7 HP / 12 Atk / 13 Def  
+- Whirlwind  
+- Steel Wing  
+- Hidden Power [Flying]  
+- Mirror Move  
+
+Heracross @ Focus Band  
+- Reversal  
+- Megahorn  
+- Earthquake  
+- Counter  
+
+Gengar @ King's Rock  
+- Psychic  
+- Ice Punch  
+- Fire Punch  
+- Thunderbolt  
+```
+
 
 #### 5th Cup
 
