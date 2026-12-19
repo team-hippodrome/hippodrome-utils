@@ -319,15 +319,15 @@ Sudowoodo @ Mint Berry
 - Selfdestruct
 
 Magmar @ Quick Claw
-- Fire Blast
+- Fire Punch
 - ThunderPunch
 - Confuse Ray
 - Sunny Day
 
 Arcanine @ Focus Band
-- Flamethrower
-- Crunch
-- ExtremeSpeed
+- Flame Wheel
+- Bite
+- Agility
 - Sunny Day
 ```
 
