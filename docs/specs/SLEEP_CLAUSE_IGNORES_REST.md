@@ -15,9 +15,9 @@ This enhancement is ON by default. Turn it off to match the original cartridge e
 ## Implementation notes (Stadium 1)
 
 - Stadium 1 seems to have meant to leave Rest out, but the check is broken. The battle state keeps a Rest marker for each team slot (`BattleMonRuntime.roster[slot + team member * 3]` of the side's active Pokémon): Rest sets it to 2 (`BattleEffect_Heal`), and `Battle_CheckMonCanAct` counts it down with each turn of sleep, so it is non-zero while that slot sleeps from its own Rest.
-- Sleep moves: `BattleEffect_Sleep` fails the move when `Battle_SleepClauseInEffect(target)` finds a team member with sleep turns (`statusCondition & 7`) whose marker is 0. It reads the marker of the targeted Pokémon's slot (`rosterIndex`) instead of the sleeping Pokémon's slot, so a resting Pokémon on the bench always counts. The clause is not checked at all when `sBattleMechanicsSetting[0] == 2`.
+- Sleep moves: `BattleEffect_Sleep` fails the move when `Battle_SleepClauseInEffect(target)` finds a team member with sleep turns (`statusCondition & 7`) whose marker is 0. It reads the marker of the targeted Pokémon's slot (`rosterIndex`) instead of the sleeping Pokémon's slot, so a resting Pokémon on the bench always counts. (The clause is skipped when `sBattleMechanicsSetting[0] == 2`, but the retail table always holds 1.)
 - The COM's move scoring (effect 0x20, the sleep moves) skips the move while `BattleAI_HasCandidateStatusMask(foe, 7)` finds any Pokémon of the player's team asleep with HP left.
-- Stadion, with the option on: the clause reads each sleeping Pokémon's own marker; a sleep move that lands clears the target's marker (Haze can wake a resting Pokémon early and leave its marker set); the COM's check skips a sleeping Pokémon whose marker is set.
+- Stadion (launcher: Enhancements > Battles and castle > Sleep Clause), with the option on: the clause reads each sleeping Pokémon's own marker; a sleep move that lands clears the target's marker (Haze can wake a resting Pokémon early and leave its marker set); the COM's check skips a sleeping Pokémon whose marker is set.
 
 ## Implementation notes (Stadium 2)
 
