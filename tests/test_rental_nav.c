@@ -37,6 +37,15 @@ int main(void) {
     g = hu_rn_page(G(27, 5), 33, 4, 3, 1); /* row 6, column 3 -> row 8 has only cell 32 */
     CHECK_EQ(g.cursor, 32);
     CHECK_EQ(g.first_row, 6);
+    /* a cursor standing on an empty cell of that row still pages up, and stays where it is on the way down */
+    g = hu_rn_page(G(35, 6), 33, 4, 3, -1); /* row 8, column 3 -> row 5 */
+    CHECK_EQ(g.cursor, 23);
+    CHECK_EQ(g.first_row, 3);
+    g = hu_rn_page(G(35, 6), 33, 4, 3, 1);
+    CHECK_EQ(g.cursor, 35);
+    CHECK_EQ(g.first_row, 6);
+    g = hu_rn_page(G(36, 6), 33, 4, 3, -1); /* past the last row: not in the grid */
+    CHECK_EQ(g.cursor, 36);
     /* a grid that fits on one page */
     g = hu_rn_page(G(5, 0), 9, 4, 3, 1);
     CHECK_EQ(g.cursor, 8);

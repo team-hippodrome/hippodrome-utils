@@ -26,6 +26,7 @@ typedef struct hu_rn_grid {
 /* One page up (`dir` < 0) or down (`dir` > 0) from `g`: the cursor moves by `visible_rows` rows in its column and the
  * view scrolls by the same rows, so the cursor keeps its place on the screen. At the ends the view stops at the first or
  * last page and the cursor at the first or last row; on a short last row the cursor goes to that row's last cell.
+ * The cursor may start on an empty cell of a short last row, for games that let it stand there.
  * Returns the new position (the same one when it cannot move). */
 hu_rn_grid hu_rn_page(hu_rn_grid g, int count, int columns, int visible_rows, int dir);
 

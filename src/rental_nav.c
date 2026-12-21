@@ -7,10 +7,11 @@ hu_rn_grid hu_rn_page(hu_rn_grid g, int count, int columns, int visible_rows, in
     hu_rn_grid out = g;
     int total_rows, max_first, row, col, first;
 
-    if (count <= 0 || columns <= 0 || visible_rows <= 0 || dir == 0 || g.cursor < 0 || g.cursor >= count) {
+    if (count <= 0 || columns <= 0 || visible_rows <= 0 || dir == 0 || g.cursor < 0) {
         return g;
     }
     total_rows = (count + columns - 1) / columns;
+    if (g.cursor >= total_rows * columns) return g; /* (an empty cell of a short last row is still in the grid) */
     max_first = (total_rows > visible_rows) ? total_rows - visible_rows : 0;
     row = g.cursor / columns;
     col = g.cursor % columns;
@@ -31,6 +32,7 @@ hu_rn_grid hu_rn_page(hu_rn_grid g, int count, int columns, int visible_rows, in
         if (row < 0) row = 0;
         if (row < first) first = row;
     }
+    if (row == g.cursor / columns && first == g.first_row) return g;
     out.cursor = row * columns + col;
     if (out.cursor >= count) out.cursor = count - 1; /* a short last row: its last cell */
     out.first_row = first;
