@@ -89,6 +89,12 @@ int main(void) {
     CHECK(hu_rn_name_compare("カイリュー", "ガルーラ") < 0);
     CHECK(hu_rn_name_compare("ガルーラ", "キャタピー") < 0);
     CHECK(hu_rn_name_compare("フシギバナ", "ピカチュウ") > 0); /* フ (U+30D5) after ピ (U+30D4) */
+    /* katakana and hiragana alike: Zero's スりーパー (hiragana り) between スターミー and スピアー */
+    CHECK(hu_rn_name_compare("スりーパー", "スターミー") > 0);
+    CHECK(hu_rn_name_compare("スりーパー", "スピアー") > 0);
+    CHECK(hu_rn_name_compare("スりーパー", "ストライク") > 0);
+    CHECK(hu_rn_name_compare("スりーパー", "スリーパー") != 0); /* (a tie on the folded kana falls back to the bytes) */
+    CHECK(hu_rn_name_compare("カイりキー", "カイロス") < 0);
     /* hangul: dictionary order */
     CHECK(hu_rn_name_compare("가디", "나옹") < 0);
     CHECK(hu_rn_name_compare("피카츄", "파이리") > 0);

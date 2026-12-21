@@ -119,6 +119,10 @@ static const char kLatin[0xC0 + 1] =
 
 /* Folds one code point to up to two units in out[]; returns how many. */
 static int fold(unsigned c, unsigned out[2]) {
+    if (c >= 0x30A1 && c <= 0x30F6) { /* katakana as hiragana (Stadium Zero writes リ as り in katakana names) */
+        out[0] = c - 0x60;
+        return 1;
+    }
     if (c >= 'A' && c <= 'Z') {
         out[0] = c - 'A' + 'a';
         return 1;

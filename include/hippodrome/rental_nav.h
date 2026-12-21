@@ -39,8 +39,8 @@ int hu_rn_hover_step(int hover, int dir, int filled, int capacity, bool wrap);
 bool hu_rn_remove_slot(void* slots, int count, size_t size, int index);
 
 /* Compares two UTF-8 names for alphabetical order: Latin letters without their accents (é as e, ß as ss, Œ as oe),
- * case ignored, digits as digits, then everything else (kana, hangul, ...) by code point, which is the gojūon order for
- * kana and the dictionary order for hangul. Ties (e.g. "Nidoran♀" / "Nidoran♂") fall back to the bytes. Like strcmp. */
+ * case ignored, digits as digits, katakana as hiragana (Stadium Zero draws リ with the hiragana り), then everything
+ * else (kana, hangul, ...) by code point, which is the gojūon order for kana and the dictionary order for hangul. Ties (e.g. "Nidoran♀" / "Nidoran♂") fall back to the bytes. Like strcmp. */
 int hu_rn_name_compare(const char* a, const char* b);
 
 /* `order` (count entries) = the indices of `names` in alphabetical order (hu_rn_name_compare); equal names keep their
