@@ -567,12 +567,13 @@ Steelix @ Gold Berry
 - Explosion
 
 Vaporeon @ Mystic Water
-IVs: 2 Atk
 - Surf
 - Growth
 - Sleep Talk
 - Rest
 ```
+
+Earl's Round 1 DVs are set at Atk 11, Def 10, Spe 10, Spc 11, adjusted for Hidden power type.  Earl's Round 2 DVs are maxed out
 
 ### Earl Dialogue Lines
 
