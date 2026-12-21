@@ -5,7 +5,7 @@ A series of quality of life enhancements to aid in selecting rentals.
 # Button Functions at rental selection screen (after picking game pak/registration/Rental Only)
 |Button|Function|Notes|
 |---|---|---|
-|A|Replace hovered party slot after confirmation|Edit only avaliable in Stadium 2. Edit triggers when Pokemon selection cursor is hovered of the same pokemon as the current rental slot. Must |
+|A|Replace hovered party slot after confirmation||
 |B|Destroy current hovered party slot|Shifts all party slots after the current hover to the left. Exits menu when party slot is empty|
 |L|Change Box Left|Already implemented in 1 and 2, excluded for zero|
 |R|Change Box Right|Already implemented in 1 and 2, excluded for zero|
