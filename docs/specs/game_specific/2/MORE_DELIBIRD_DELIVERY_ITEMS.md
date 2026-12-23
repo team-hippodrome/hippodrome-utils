@@ -4,7 +4,7 @@
 There are several unused items for the minigame Delibird's Delivery. The vanilla values are below
 
 
-| Present | Drop chance | Carry weight | Points
+| Present | Drop chance | Carry weight | Points|Belt width (of 340)|
 |---|---|---|---|---|
 | Diamond ring | 3% | 1 | 1000 | 42 |
 | Grand piano | 13% | 3 | 600 | 76 |
