@@ -22,7 +22,7 @@ Description:
 Adds Missingno as a rental using the substitute's doll model with glitched textures. Flying/Normal type.
 
 ```
-Base HP: 30
+Base HP: 33
 Base Attack: 136
 Base Defense: 0
 Base Speed: 29
