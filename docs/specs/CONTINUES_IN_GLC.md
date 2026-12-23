@@ -292,13 +292,13 @@ Seaking @ Scope Lens
 - Agility
 - Rain Dance
 
-Victreebel @ Bitter Berry
+Victreebel @ Scope Lens
 - Razor Leaf
 - Sleep Powder
 - Sludge Bomb
 - Swords Dance
 
-Vileplume @ Scope Lens
+Vileplume @ Bitter Berry
 - Petal Dance
 - Acid
 - Stun Spore
