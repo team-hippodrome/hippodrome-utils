@@ -45,13 +45,13 @@ This enhancements adds this table to used unused drops.
 | Diamond ring | 1% | 1 | 1000 | 42 |
 | Grand piano | 10% | 3 | 600 | 76 |
 | Computer | 10% | 2 | 500 | 82 |
+| Christmas Tree | 3% | 3 | 400 | 74 |
 | Snorlax | 5% | 3 | 350 | 82 |
 | GameCube | 4% | 1.5 | 300 | 44 |
 | Nintendo 64 | 8% | 2 | 250 | 58 |
 | Game Boy Advance | 7% | 1 | 150 | 50 |
-| Christmas Tree | 3% | 3 | 400 | 74 |
-| Game Boy | 14% | 1 | 100 | 34 |
 | Bat, glove and baseball | 9% | 2 | 200 | 50 |
+| Game Boy | 14% | 1 | 100 | 34 |
 | Stocking | 5% | 1 | 50 | 58 |
 | Trainer Doll | 2% | 0.5 | 30 | 42 |
 | Pink candy | 20% | 0.5 | 20 | 46 |
