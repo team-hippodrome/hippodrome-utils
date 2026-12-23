@@ -44,6 +44,8 @@ Since the Elite 4 contains only 5 trainers, different versions of the Rival and 
 7. Gary
 8. Oak
 
+#### Rival/Blue/Gary
+
 Rival, Blue, and Gary all share the same graphics and should follow their canonical names in other languages. Blue is the game character, Gary is the anime character, and Rival is simply the generic term "rival."
 
 Rival will always have the rival's rental team (the one with the Clefable).
@@ -65,6 +67,10 @@ Round 2:
 | Charmander         | Lose at Oak’s Lab & lose on Route 22 | Blastoise                            | Vaporeon                                | Magneton, Alakazam, Arcanine, Exeggutor, Sandslash  |
 | Squirtle           | Win at Oak’s Lab & win on Route 22   | Venusaur, Gyarados, Magneton, Dodrio | Jolteon, Cloyster, Exeggutor, Sandslash | Arcanine, Alakazam                                  |
 | Bulbasaur          | Win at Oak’s Lab & skip Route 22     | Charizard, Gyarados, Dodrio          | Flareon, Cloyster, Sandslash            | Alakazam, Magneton, Exeggutor                       |
+
+When using a rental team, Blue/Gary will use the Venusaur/Jolteon team.
+
+#### Oak
 
 Oak's trainer portrait is created from his Pokemon Lab graphics, with his face and eyes combined into one sprite.
 
