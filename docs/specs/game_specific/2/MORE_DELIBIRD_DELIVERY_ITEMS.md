@@ -46,7 +46,7 @@ This enhancements adds this table to used unused drops.
 | Grand piano | 13% | 3 | 600 | 76 |
 | Computer | 12% | 2 | 500 | 50 | 
 | Snorlax | 16% | 3 | 350 | 82 |
-| GameCube | 4% | 1.5 | 300 | 44 |
+| GameCube | 4% | 1 | 300 | 44 |
 | Nintendo 64 | 10% | 2 | 250 | 58 |
 | Game Boy Advance | 6% | 1 | 150 | 50 |
 | Christmas Tree | 6% | 3 | 125 | 30
