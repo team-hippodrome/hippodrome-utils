@@ -110,7 +110,7 @@ Dragonite
 - Thunderbolt
 ```
 
-In Round 2, Oak uses a "Big 5" Generation 1 OU team.
+In Round 2, Oak uses a "Big 6" Generation 1 OU team.
 
 ```
 Oak Round 2 Team
