@@ -57,6 +57,39 @@ Of the two picks a visit rolls, the Unown Doll is sent to the Game Boy game like
 the decoration the girl keeps, and Stadium 2's save only has room for the original 36 of those, so when that pick lands
 on the Unown Doll she takes the pick's item instead, as she does with a decoration she already has.
 
+## The PIPPI and PURIN posters
+
+Japanese Stadium 2 draws two of My Room's posters differently: they read **PIPPI** and **PURIN**, the Japanese names of
+Clefairy and Jigglypuff. With this enhancement, and with a Japanese Stadium 2 ROM available, the girl can give them as
+gifts of their own. The models and list pictures come from that ROM.
+
+They get one more roll, made before the decoration chain above:
+
+| Extra roll | Gift | Overall rate |
+|---|---|---|
+| 0 | PIPPI poster | 0.39% (1 in 256) |
+| 1 | PURIN poster | 0.39% (1 in 256) |
+| 2-255 | roll the decoration as usual | 99.2% |
+
+So every other decoration's rate, the Unown Doll's included, is multiplied by 254/256. Without a Japanese ROM the extra
+roll is not made, and the rates are the ones above.
+
+- **In Gold, Silver and Crystal** these are the Clefairy and Jigglypuff posters. All 25 retail versions (Japanese, Korean
+  and western) have the same decoration list and the same bedroom graphics for them, and the Game Boy poster has no name
+  on it. The Game Boy save gets the ordinary poster and cannot tell the two versions apart.
+- **The port keeps the difference**, outside the Game Boy save: for each save, which posters it has in the Japanese
+  version and which of them hang in the room. My Room lists both versions, and either can be placed.
+- **Already owned:** a player with the Clefairy poster can still receive PIPPI. A Japanese poster the save already has
+  gives the pick's item instead.
+- **The girl's own pick** takes the item instead, as with the Unown Doll.
+- **If the Japanese ROM is taken away**, a placed PIPPI or PURIN is drawn as the ordinary poster, and it comes back with
+  the ROM.
+
+The Famicom and the Super Famicom are not gifts. They are the NES and the Super NES of the Game Boy games, and which
+pair My Room draws is a separate setting ("My Room console").
+
+## What stays the same
+
 Only Mystery Gift changes. The same generator also seeds battles, the Pokémon Quiz, mini-games and other parts of the
 game, so replacing it everywhere would change those too. Replacing it with a different generator only for Mystery Gift
 would also work, but it gives the same result with more code.
@@ -64,7 +97,8 @@ would also work, but it gives the same result with more code.
 Which rare item, rare decoration or very rare gift a player can get still depends on their Trainer ID, as in the original
 game and in Gold, Silver and Crystal's own Mystery Gift. That is by design and is left alone.
 
-This enhancement is ON by default. Turn it off to roll gifts exactly as the original cartridge does, for example to compare
+This enhancement is ON by default. Turn it off to roll gifts exactly as the original cartridge does (no Unown Doll, no
+Japanese posters), for example to compare
 with an emulator running the original game.
 
 ## Implementation notes (Stadium 2)
@@ -78,8 +112,13 @@ with an emulator running the original game.
   (`D_88B05CF8`, `D_88B05C68`) stop at 0x123: give 0x124 the name text 52 of table 0x3C ("UNOWN DOLL", the label My
   Room's own Unown Doll entry uses), and skip it in `MysteryGift_SelectReward` (the girl's 36-slot collection).
 - Fix: in those three functions, read every roll as `(u8)(func_8003570C() >> 24)` in place of `(u8)func_8003570C()`.
-  Keep the number of calls the same. `MysteryGift_BuildTeam`'s `func_8003570C() % 3` already uses every bit and stays
+  Keep the number of calls the same, apart from the Japanese posters' extra roll. `MysteryGift_BuildTeam`'s `func_8003570C() % 3` already uses every bit and stays
   as it is.
+- Japanese posters: the extra roll is the first call in `MysteryGift_RollDecorationIndex`, and gives decoration index 37
+  (PIPPI) or 38 (PURIN), past the end of `D_81C008C4`. `MysteryGift_ReceiveReward` gives the Game Boy save the ordinary
+  poster: DECOFLAG 13 (Clefairy) or 14 (Jigglypuff), room value 18 or 19. Rewards 0x125 and up are free for their names.
+- Their models are files 0x13 (PIPPI) and 0x14 (PURIN) of the Japanese ROM's model archive (ROM table entry 12). The list
+  pictures are in texture files 0xE7 and 0xE9 (entry 1), at the same indices as the western posters'.
 - A port whose clock advances in even steps (such as a lockstep virtual clock) only seeds with even values. With the
   original low-byte rolls, that halves the 256 visits to 128 and removes the only very rare item visit. With the fix,
   the seed's parity no longer matters.
