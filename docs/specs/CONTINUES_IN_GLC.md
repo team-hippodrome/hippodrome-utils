@@ -250,8 +250,8 @@ Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
 |Sabrina|Furret|Espeon|Gold/Silver|
 |Misty|Togetic|Lapras|Gold/Silver|
 |Misty|Sunflora|Seaking|anime (Goldeen)|
-|Erika|Chansey|Victreebel|Red/Blue, Gold/Silver|
-|Erika|Vaporeon|Vileplume|Red/Blue|
+|Erika|Chansey|Vileplume|Red/Blue|
+|Erika|Vaporeon|Victreebel|Red/Blue, Gold/Silver|
 |Janine|Stantler|Venomoth|Gold/Silver|
 |Janine|Gligar|Muk|Koga's in Red/Blue; Janine's Round 2 team in Stadium 2|
 |Brock|Pinsir|Rhydon|Gold/Silver (Rhyhorn); Brock's Round 2 team in Stadium 2|
@@ -353,7 +353,10 @@ Jolteon @ PRZ Cure Berry
 - Thunderbolt 
 ```
 
-Item clause: Erika's Victreebel cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry. Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry. Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
+Item clause: 
+- Erika's Vileplume cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry to match its pedal dance set.
+- Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry.
+- Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
 
 ##### Blue Round 2 Team
 ```
