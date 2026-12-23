@@ -30,7 +30,7 @@ This enhancements adds this table to used unused drops.
 | GameCube | 4% | 1.5 | 300 | 44 |
 | Nintendo 64 | 8% | 2 | 250 | 58 |
 | Game Boy Advance | 7% | 1 | 150 | 50 |
-| Bat, glove and baseball | 9% | 2 | 200 | 50 |
+| Bat, glove and baseball | 9% | 2 | 200 | 70 |
 | Game Boy | 14% | 1 | 100 | 34 |
 | Stocking | 5% | 1 | 50 | 58 |
 | Trainer Doll | 2% | 0.5 | 30 | 42 |
