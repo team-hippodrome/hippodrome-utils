@@ -44,6 +44,8 @@ Since the Elite 4 contains only 5 trainers, different versions of the Rival and 
 7. Gary
 8. Oak
 
+#### Rival/Blue/Gary
+
 Rival, Blue, and Gary all share the same graphics and should follow their canonical names in other languages. Blue is the game character, Gary is the anime character, and Rival is simply the generic term "rival."
 
 Rival will always have the rival's rental team (the one with the Clefable).
@@ -65,6 +67,10 @@ Round 2:
 | Charmander         | Lose at Oak’s Lab & lose on Route 22 | Blastoise                            | Vaporeon                                | Magneton, Alakazam, Arcanine, Exeggutor, Sandslash  |
 | Squirtle           | Win at Oak’s Lab & win on Route 22   | Venusaur, Gyarados, Magneton, Dodrio | Jolteon, Cloyster, Exeggutor, Sandslash | Arcanine, Alakazam                                  |
 | Bulbasaur          | Win at Oak’s Lab & skip Route 22     | Charizard, Gyarados, Dodrio          | Flareon, Cloyster, Sandslash            | Alakazam, Magneton, Exeggutor                       |
+
+When using a rental team, Blue/Gary will use the Venusaur/Jolteon team.
+
+#### Oak
 
 Oak's trainer portrait is created from his Pokemon Lab graphics, with his face and eyes combined into one sprite.
 
@@ -110,7 +116,7 @@ Dragonite
 - Thunderbolt
 ```
 
-In Round 2, Oak uses a "Big 5" Generation 1 OU team.
+In Round 2, Oak uses a "Big 6" Generation 1 OU team.
 
 ```
 Oak Round 2 Team
@@ -244,8 +250,8 @@ Replacements (Round 1 only; Round 2 uses the Raw Round 1 teams):
 |Sabrina|Furret|Espeon|Gold/Silver|
 |Misty|Togetic|Lapras|Gold/Silver|
 |Misty|Sunflora|Seaking|anime (Goldeen)|
-|Erika|Chansey|Victreebel|Red/Blue, Gold/Silver|
-|Erika|Vaporeon|Vileplume|Red/Blue|
+|Erika|Chansey|Vileplume|Red/Blue|
+|Erika|Vaporeon|Victreebel|Red/Blue, Gold/Silver|
 |Janine|Stantler|Venomoth|Gold/Silver|
 |Janine|Gligar|Muk|Koga's in Red/Blue; Janine's Round 2 team in Stadium 2|
 |Brock|Pinsir|Rhydon|Gold/Silver (Rhyhorn); Brock's Round 2 team in Stadium 2|
@@ -286,13 +292,13 @@ Seaking @ Scope Lens
 - Agility
 - Rain Dance
 
-Victreebel @ Bitter Berry
+Victreebel @ Scope Lens
 - Razor Leaf
 - Sleep Powder
 - Sludge Bomb
 - Swords Dance
 
-Vileplume @ Scope Lens
+Vileplume @ Bitter Berry
 - Petal Dance
 - Acid
 - Stun Spore
@@ -347,7 +353,10 @@ Jolteon @ PRZ Cure Berry
 - Thunderbolt 
 ```
 
-Item clause: Erika's Victreebel cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry. Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry. Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
+Item clause: 
+- Erika's Vileplume cannot keep Chansey's Lucky Punch, so it holds a Bitter Berry to match its pedal dance set.
+- Lt. Surge's Pikachu holds a Light Ball instead of Porygon's PRZCureBerry.
+- Every other newcomer keeps the replaced Pokemon's item. No team holds an item twice.
 
 ##### Blue Round 2 Team
 ```
