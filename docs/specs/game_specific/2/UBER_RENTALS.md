@@ -5,6 +5,8 @@ Celebi and Mew can already be used as rentals in Prime Cup Round 2 and keep thei
 
 These sets are supposed to be *bad*, following Stadium 2's rentals where stronger pokemon get worst move sets. They have stat exp and DVs commenerate to rental Dragonite and Tyranitar.
 
+This enhancement is off by default.
+
 ```
 Lugia   
 - Gust  
