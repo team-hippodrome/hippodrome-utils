@@ -1,5 +1,5 @@
 # What it is
-Makes it so the 5 uber pokemon can be used as rentals.  These sets are available in Prime Cup, Free Battle, and the Gym Leader Castles. 
+Makes it so the 5 uber pokemon can be used as rentals.  These sets are available in Prime Cup, Free Battle, Vs Rival and the Gym Leader Castles. 
 
 Celebi and Mew can already be used as rentals in Prime Cup Round 2 and keep their sets in that mode. They still have the sets below in Round 1.
 
