@@ -8,7 +8,7 @@ These sets are supposed to be *bad*, following Stadium 2's rentals where stronge
 ```
 Lugia   
 - Gust  
-- Future Sight  
+- Safeguard
 - Icy Wind  
 - Whirlpool  
 
