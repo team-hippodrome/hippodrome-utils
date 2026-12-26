@@ -1,0 +1,131 @@
+#include "hippodrome/combo_button.h"
+#include "test.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+#define A HU_N64_A
+#define B HU_N64_B
+#define L HU_N64_L
+#define R HU_N64_R
+#define CU HU_N64_CUP
+#define CR HU_N64_CRIGHT
+#define CD HU_N64_CDOWN
+#define CL HU_N64_CLEFT
+#define START HU_N64_START
+#define Z HU_N64_Z
+
+static uint16_t read_in(hu_combo* s, hu_combo_mode m, hu_combo_context ctx, uint16_t buttons, unsigned face, bool lz) {
+    hu_combo_set_context(s, ctx);
+    return hu_combo_update(s, m, buttons, face, lz);
+}
+
+int main(void) {
+    hu_combo s;
+    hu_combo_reset(&s);
+
+    /* Off: nothing changes, anywhere */
+    CHECK_EQ(read_in(&s, HU_COMBO_OFF, HU_COMBO_CTX_PICK, A | CU, HU_FACE_SOUTH | HU_FACE_NORTH, true), A | CU);
+    CHECK(!hu_combo_active(&s));
+    CHECK(!hu_combo_claims_lz(HU_COMBO_OFF, HU_COMBO_CTX_PICK));
+
+    /* Map, a pick menu, LZ held: the face buttons are the C buttons, A / B are not pressed */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, true), CD);
+    CHECK(hu_combo_active(&s));
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, B, HU_FACE_EAST, true), CR);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_NORTH, true), CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_WEST, true), CL);
+    /* L and R stay L and R with three Pokémon (and the right stick's C buttons still work) */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, L | R | CL, 0, true), L | R | CL);
+    CHECK(!s.wide);
+    /* without LZ (level-triggered): the face buttons are A / B again at once */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, false), A);
+    CHECK(!hu_combo_active(&s));
+    /* outside a pick menu: nothing changes, even with LZ */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, A, HU_FACE_SOUTH, true), A);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_NONE, B | CU, HU_FACE_EAST, true), B | CU);
+    CHECK(!hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_BATTLE));
+    CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_PICK));
+    CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE));
+
+    /* a wide switch menu: B on L, A on R */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, true), B);
+    CHECK(s.wide && hu_combo_active(&s));
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, R, 0, true), A);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, A | START, HU_FACE_SOUTH, true), CD | L);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, false), L); /* L goes back without LZ */
+
+    /* Start is L and Z is R with LZ held, in both kinds of menu; in the order queue's menus Z stays Z (it cancels) */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, START, 0, true), L);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, Z, 0, true), R);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, START | Z, 0, true), L | R);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK, Z | START, HU_FACE_NORTH, true), Z | L | CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK_WIDE, Z | L | R, 0, true), Z | B | A);
+    CHECK(s.wide);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, START | Z, 0, false), START | Z); /* not without LZ */
+    CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK));
+    CHECK(hu_combo_claims_lz(HU_COMBO_GUARD, HU_COMBO_CTX_QUEUE_PICK_WIDE));
+
+    /* Guard: in a battle the C buttons need LZ; the face buttons are not mapped */
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_BATTLE, CU | A, 0, false), A);
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_PICK, CU | CD, 0, false), 0);
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_PICK, CU, 0, true), CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, true), A);
+    CHECK(!hu_combo_active(&s));
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_PICK_WIDE, L, 0, true), L);
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_PICK, START | Z, 0, true), START | Z); /* Guard maps nothing */
+    CHECK(hu_combo_claims_lz(HU_COMBO_GUARD, HU_COMBO_CTX_PICK));
+    /* outside a battle Guard does nothing */
+    CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_NONE, CU, 0, false), CU);
+
+    /* contexts: last HU_COMBO_CONTEXT_READS reads, the higher one wins before a read */
+    hu_combo_reset(&s);
+    CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_NONE);
+    hu_combo_set_context(&s, HU_COMBO_CTX_PICK);
+    hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
+    CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_PICK);
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), CD);
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), CD); /* the second read still has it */
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), A);  /* then it is gone */
+    CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_NONE);
+    hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
+    hu_combo_update(&s, HU_COMBO_MAP, 0, 0, false);
+    hu_combo_set_context(&s, HU_COMBO_CTX_PICK_WIDE); /* a new frame: a lower one set before may be replaced */
+    CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_PICK_WIDE);
+
+    /* glyphs: by position, per style */
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_XBOX, CU, false), HU_GLYPH_XBOX_Y);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_XBOX, CD, false), HU_GLYPH_XBOX_A);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_NINTENDO, CR, false), HU_GLYPH_NINTENDO_A);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_NINTENDO, CL, false), HU_GLYPH_NINTENDO_Y);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_PLAYSTATION, CU, false), HU_GLYPH_PS_TRIANGLE);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_PLAYSTATION, CD, true), HU_GLYPH_PS_CROSS);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_C_BUTTON, CU, false), HU_GLYPH_NONE);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_XBOX, A, false), HU_GLYPH_NONE);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_XBOX, A, true), HU_GLYPH_XBOX_RB);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_PLAYSTATION, B, true), HU_GLYPH_PS_L1);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_C_BUTTON, B, true), HU_GLYPH_N64_L);
+    CHECK_EQ(hu_combo_glyph_for(HU_GLYPH_STYLE_NINTENDO, R, true), HU_GLYPH_NONE);
+    CHECK(hu_glyph_is_shoulder(HU_GLYPH_XBOX_LB));
+    CHECK(!hu_glyph_is_shoulder(HU_GLYPH_XBOX_A));
+
+    /* rendering: transparent corners, an opaque middle, every glyph draws something; NONE draws nothing */
+    {
+        enum { W = 32, H = 28 };
+        uint8_t* p = malloc(W * H * 4);
+        int g;
+        for (g = HU_GLYPH_N64_L; g < HU_GLYPH_COUNT; g++) {
+            int i, opaque = 0;
+            hu_combo_glyph_render((hu_glyph)g, W, H, p);
+            CHECK_EQ(p[3], 0);
+            CHECK_EQ(p[((H / 2) * W + W / 2) * 4 + 3], 255);
+            for (i = 0; i < W * H; i++) opaque += p[i * 4 + 3] == 255;
+            CHECK(opaque > W * H / 3);
+        }
+        memset(p, 7, W * H * 4);
+        hu_combo_glyph_render(HU_GLYPH_NONE, W, H, p);
+        CHECK_EQ(p[0] | p[(W * H - 1) * 4 + 3], 0);
+        free(p);
+    }
+    TEST_DONE();
+}
