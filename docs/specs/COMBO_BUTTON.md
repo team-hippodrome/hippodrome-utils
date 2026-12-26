@@ -1,6 +1,8 @@
 # What is it
 As modern controllers are mostly 4-button, the C-button design of the Stadium battle menu can be hard to map to a modern controller. This enhancement allows makes it so ZL can function as a combo button to make selecting a move easier on a modern controller.
 
+This enhancement is OFF by default in all games.
+
 ## Terminology
 
 | Cardinal Direction | Position | PlayStation  | Xbox | Nintendo |
