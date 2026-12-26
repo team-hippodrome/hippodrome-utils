@@ -36,7 +36,6 @@ With the Map setting; if the player is not in a switch menu for a party for more
 |C-Left|West|
 |L|L|
 |R|R|
-|Start|L|
 |Z|Outside of order queuing functions as R, keeps its behavior of canceling the order in order queuing|
 
 For parties of more than 3 Pokemon (Free battle, Vs Rival, Vs Mewtwo or a modded cup) L and R must be reassigned to allow for selecting the pokemon mapped to A and B.
@@ -49,7 +48,7 @@ For parties of more than 3 Pokemon (Free battle, Vs Rival, Vs Mewtwo or a modded
 |C-Left|West|
 |B|L|
 |A|R|
-|Start|L|
+|L|Start|
 |Z|Outside of order queuing functions as R, keeps its behavior of canceling the order in order queuing|
 
 ## Visuals
