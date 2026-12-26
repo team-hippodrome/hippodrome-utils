@@ -30,10 +30,10 @@ With the Map setting; if the player is not in a switch menu for a party for more
 
 | Button | Combo Mapping with ZL held |
 |---|---|
-|C-Up|North|
-|C-Right|East|
-|C-Down|South|
-|C-Left|West|
+|North|C-Up|
+|East|C-Right|
+|South|C-Down|
+|West|C-Left|
 |L|L|
 |R|R|
 |Z|Outside of order queuing functions as R, keeps its behavior of canceling the order in order queuing|
@@ -42,13 +42,13 @@ For parties of more than 3 Pokemon (Free battle, Vs Rival, Vs Mewtwo or a modded
 
 | Button | Combo Mapping with ZL held |
 |---|---|
-|C-Up|North|
-|C-Right|East|
-|C-Down|South|
-|C-Left|West|
-|B|L|
-|A|R|
-|L|Start|
+|North|C-Up|
+|East|C-Right|
+|South|C-Down|
+|West|C-Left|
+|L|B|
+|R|A|
+|Start|L|
 |Z|Outside of order queuing functions as R, keeps its behavior of canceling the order in order queuing|
 
 ## Visuals
