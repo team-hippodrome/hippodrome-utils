@@ -13,6 +13,8 @@ As modern controllers are mostly 4-button, the C-button design of the Stadium ba
 
 ## Options
 
+Combo mode is enabled by holding ZL (level-triggered) while in the move or switch selection menus. This includes during move queuing, where ZL will no longer act as Z for cancel.
+
 Combo Mode has three options: Off, Map, and guard.
 - Off is self-explanatory.
 - Map makes the face buttons + L/R act as C-buttons.
@@ -20,9 +22,7 @@ Combo Mode has three options: Off, Map, and guard.
 
 ## Map mode mapping
 
-Combo mode is enabled by holding ZL (level-triggered) while in the move or switch selection menus. This includes during move queuing, where ZL will no longer act as Z for cancel.
-
-If the player is not in a switch menu for a party for more than 3 Pokemon, the mapping is relatively simple:
+With the Map setting; if the player is not in a switch menu for a party for more than 3 Pokemon, the mapping is relatively simple:
 
 | Button | Combo Mapping with ZL held |
 |---|---|
