@@ -35,44 +35,77 @@ bool hu_combo_claims_lz(hu_combo_mode mode, hu_combo_context context) {
     return mode != HU_COMBO_OFF && is_pick(context);
 }
 
+/* The buttons the combo moves ("sources"): the four face buttons, then N64 buttons. Each keeps the role it had when
+ * it went down until it is let go. */
+enum { SRC_FACE = 4, SRC_COUNT = 10 };
+static const uint16_t kSourceN64[SRC_COUNT] = { 0, 0, 0, 0, HU_N64_A, HU_N64_B, HU_N64_L, HU_N64_R, HU_N64_START, HU_N64_Z };
+
+/* What source `i` presses in the combo's role, in context `ctx` (a pick menu). */
+static uint16_t combo_output(int i, hu_combo_context ctx) {
+    static const uint16_t kFace[SRC_FACE] = { HU_N64_CUP, HU_N64_CRIGHT, HU_N64_CDOWN, HU_N64_CLEFT };
+    if (i < SRC_FACE) return kFace[i];                       /* the face buttons are the C buttons */
+    switch (kSourceN64[i]) {
+        case HU_N64_A:
+        case HU_N64_B: return 0;                             /* (the face buttons' own: they are C buttons now) */
+        case HU_N64_L: return is_wide(ctx) ? HU_N64_B : HU_N64_L; /* B on L, A on R for more than three */
+        case HU_N64_R: return is_wide(ctx) ? HU_N64_A : HU_N64_R;
+        case HU_N64_START: return HU_N64_L;                  /* L on Start */
+        case HU_N64_Z: return is_queue(ctx) ? HU_N64_Z : HU_N64_R; /* R on Z, but Z cancels in the order queue */
+        default: return 0;
+    }
+}
+
 uint16_t hu_combo_update(hu_combo* s, hu_combo_mode mode, uint16_t buttons, unsigned face, bool lz) {
     const hu_combo_context ctx = hu_combo_context_now(s);
-    const bool pick = is_pick(ctx);
+    const bool map_on = mode == HU_COMBO_MAP && is_pick(ctx) && lz;
+    uint16_t held = 0, remove = 0, add = 0;
     uint16_t out = buttons;
+    int i;
 
     if (s->context_reads != 0) {
         s->context_reads--;
     }
-    s->active = 0;
-    s->wide = 0;
-    if (mode == HU_COMBO_GUARD) {
-        if (ctx != HU_COMBO_CTX_NONE && !lz) {
-            out &= (uint16_t)~HU_N64_C_ALL;
-        }
-    } else if (mode == HU_COMBO_MAP && pick && lz) {
-        /* the face buttons are the C buttons: A and B (theirs) are not pressed */
-        out &= (uint16_t) ~(HU_N64_A | HU_N64_B);
-        if (face & HU_FACE_NORTH) out |= HU_N64_CUP;
-        if (face & HU_FACE_EAST) out |= HU_N64_CRIGHT;
-        if (face & HU_FACE_SOUTH) out |= HU_N64_CDOWN;
-        if (face & HU_FACE_WEST) out |= HU_N64_CLEFT;
-        if (is_wide(ctx)) {
-            /* B on L, A on R (L and R themselves are not pressed) */
-            out &= (uint16_t) ~(HU_N64_L | HU_N64_R);
-            if (buttons & HU_N64_L) out |= HU_N64_B;
-            if (buttons & HU_N64_R) out |= HU_N64_A;
-            s->wide = 1;
-        }
-        /* L on Start, R on Z (outside the order queue, where Z cancels the order) */
-        out &= (uint16_t)~HU_N64_START;
-        if (buttons & HU_N64_START) out |= HU_N64_L;
-        if (!is_queue(ctx)) {
-            out &= (uint16_t)~HU_N64_Z;
-            if (buttons & HU_N64_Z) out |= HU_N64_R;
-        }
-        s->active = 1;
+    if (mode != HU_COMBO_MAP) {
+        s->combo_held = 0;
     }
+    for (i = 0; i < SRC_COUNT; i++) {
+        const uint16_t bit = (uint16_t)(1u << i);
+        const bool down = i < SRC_FACE ? (face & (1u << i)) != 0 : (buttons & kSourceN64[i]) != 0;
+        if (!down) {
+            s->combo_held &= (uint16_t)~bit;
+            continue;
+        }
+        held |= bit;
+        if (!(s->held_last & bit)) { /* it went down: its role from now until it is let go */
+            if (map_on) {
+                s->combo_held |= bit;
+                s->combo_out[i] = combo_output(i, ctx);
+            } else {
+                s->combo_held &= (uint16_t)~bit;
+            }
+        }
+        if (s->combo_held & bit) {
+            remove |= kSourceN64[i];
+            add |= s->combo_out[i];
+        }
+    }
+    s->held_last = held;
+    out = (uint16_t)((out & ~remove) | add);
+    if (mode == HU_COMBO_GUARD && ctx != HU_COMBO_CTX_NONE && !lz) {
+        out &= (uint16_t)~HU_N64_C_ALL;
+    }
+    s->active = map_on;
+    s->wide = map_on && is_wide(ctx);
     return out;
+}
+
+bool hu_combo_lz_claimed(hu_combo* s, hu_combo_mode mode, bool lz) {
+    if (!lz) {
+        s->lz_combo = 0;
+    } else if (hu_combo_claims_lz(mode, hu_combo_context_now(s))) {
+        s->lz_combo = 1;
+    }
+    return s->lz_combo != 0;
 }
 
 bool hu_combo_active(const hu_combo* s) {

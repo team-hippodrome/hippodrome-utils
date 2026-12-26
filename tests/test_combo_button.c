@@ -20,6 +20,13 @@ static uint16_t read_in(hu_combo* s, hu_combo_mode m, hu_combo_context ctx, uint
     return hu_combo_update(s, m, buttons, face, lz);
 }
 
+/* the same on a fresh state (nothing held before: no button keeps an earlier role) */
+static uint16_t fresh(hu_combo_mode m, hu_combo_context ctx, uint16_t buttons, unsigned face, bool lz) {
+    hu_combo s;
+    hu_combo_reset(&s);
+    return read_in(&s, m, ctx, buttons, face, lz);
+}
+
 int main(void) {
     hu_combo s;
     hu_combo_reset(&s);
@@ -30,41 +37,88 @@ int main(void) {
     CHECK(!hu_combo_claims_lz(HU_COMBO_OFF, HU_COMBO_CTX_PICK));
 
     /* Map, a pick menu, LZ held: the face buttons are the C buttons, A / B are not pressed */
+    hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, true), CD);
     CHECK(hu_combo_active(&s));
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, B, HU_FACE_EAST, true), CR);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_NORTH, true), CU);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_WEST, true), CL);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, B, HU_FACE_EAST, true), CR);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_NORTH, true), CU);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, HU_FACE_WEST, true), CL);
     /* L and R stay L and R with three Pokémon (and the right stick's C buttons still work) */
+    hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, L | R | CL, 0, true), L | R | CL);
     CHECK(!s.wide);
     /* without LZ (level-triggered): the face buttons are A / B again at once */
+    hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, false), A);
     CHECK(!hu_combo_active(&s));
     /* outside a pick menu: nothing changes, even with LZ */
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, A, HU_FACE_SOUTH, true), A);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_NONE, B | CU, HU_FACE_EAST, true), B | CU);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, A, HU_FACE_SOUTH, true), A);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_NONE, B | CU, HU_FACE_EAST, true), B | CU);
     CHECK(!hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_BATTLE));
     CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_PICK));
     CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE));
 
     /* a wide switch menu: B on L, A on R */
+    hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, true), B);
     CHECK(s.wide && hu_combo_active(&s));
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, R, 0, true), A);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, A | START, HU_FACE_SOUTH, true), CD | L);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, false), L); /* L goes back without LZ */
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, R, 0, true), A);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, A | START, HU_FACE_SOUTH, true), CD | L);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, false), L); /* L goes back without LZ */
 
     /* Start is L and Z is R with LZ held, in both kinds of menu; in the order queue's menus Z stays Z (it cancels) */
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, START, 0, true), L);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, Z, 0, true), R);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, START | Z, 0, true), L | R);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK, Z | START, HU_FACE_NORTH, true), Z | L | CU);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, START, 0, true), L);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, Z, 0, true), R);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, START | Z, 0, true), L | R);
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK, Z | START, HU_FACE_NORTH, true), Z | L | CU);
+    hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK_WIDE, Z | L | R, 0, true), Z | B | A);
     CHECK(s.wide);
-    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, START | Z, 0, false), START | Z); /* not without LZ */
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK, START | Z, 0, false), START | Z); /* not without LZ */
     CHECK(hu_combo_claims_lz(HU_COMBO_MAP, HU_COMBO_CTX_QUEUE_PICK));
     CHECK(hu_combo_claims_lz(HU_COMBO_GUARD, HU_COMBO_CTX_QUEUE_PICK_WIDE));
+
+    /* a button keeps the role it went down with: Start pressed as L stays L when the menu goes (not Start) */
+    hu_combo_reset(&s);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, START, 0, true), L);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, START, 0, true), L);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, START, 0, false), L);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, 0, 0, false), 0);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, START, 0, false), START); /* a new press: Start */
+    /* a face button pressed as a C button stays one when LZ is let go first (its A does not show up) */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, true), CD);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, false), CD);
+    CHECK(!hu_combo_active(&s));
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, 0, false), 0);
+    /* and A held before LZ stays A (its face button is not a C button) */
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, false), A);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, true), A);
+    CHECK(hu_combo_active(&s));
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A | B, HU_FACE_SOUTH | HU_FACE_EAST, true), A | CR);
+    /* L pressed in a wide menu stays B while held */
+    hu_combo_reset(&s);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, L, 0, true), B);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, L, 0, true), B);
+    /* Z pressed as R stays R after the pick (no Z press for the turn that starts) */
+    hu_combo_reset(&s);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, Z, HU_FACE_NORTH, true), R | CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_BATTLE, Z, 0, true), R);
+
+    /* LZ: the combo's from the read a pick menu claims it until it is let go */
+    hu_combo_reset(&s);
+    hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
+    CHECK(!hu_combo_lz_claimed(&s, HU_COMBO_MAP, true));
+    hu_combo_update(&s, HU_COMBO_MAP, 0, 0, true);
+    hu_combo_set_context(&s, HU_COMBO_CTX_PICK);
+    CHECK(hu_combo_lz_claimed(&s, HU_COMBO_MAP, true));
+    hu_combo_update(&s, HU_COMBO_MAP, 0, 0, true);
+    hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
+    CHECK(hu_combo_lz_claimed(&s, HU_COMBO_MAP, true)); /* the menu went, LZ is still held */
+    hu_combo_update(&s, HU_COMBO_MAP, 0, 0, true);
+    CHECK(!hu_combo_lz_claimed(&s, HU_COMBO_MAP, false));
+    hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
+    CHECK(!hu_combo_lz_claimed(&s, HU_COMBO_MAP, true)); /* pressed again outside a pick menu: a second Z */
+    CHECK(!hu_combo_lz_claimed(&s, HU_COMBO_OFF, true));
 
     /* Guard: in a battle the C buttons need LZ; the face buttons are not mapped */
     CHECK_EQ(read_in(&s, HU_COMBO_GUARD, HU_COMBO_CTX_BATTLE, CU | A, 0, false), A);
@@ -86,8 +140,10 @@ int main(void) {
     CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_PICK);
     CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), CD);
     CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), CD); /* the second read still has it */
-    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), A);  /* then it is gone */
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), CD); /* then gone, but held as C-Down */
     CHECK_EQ(hu_combo_context_now(&s), HU_COMBO_CTX_NONE);
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, 0, 0, true), 0);
+    CHECK_EQ(hu_combo_update(&s, HU_COMBO_MAP, A, HU_FACE_SOUTH, true), A); /* pressed again outside the menu */
     hu_combo_set_context(&s, HU_COMBO_CTX_BATTLE);
     hu_combo_update(&s, HU_COMBO_MAP, 0, 0, false);
     hu_combo_set_context(&s, HU_COMBO_CTX_PICK_WIDE); /* a new frame: a lower one set before may be replaced */

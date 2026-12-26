@@ -16,6 +16,11 @@
  *  In both, LZ is the combo's in the pick menus, not a second Z (hu_combo_claims_lz): it no longer cancels a queued
  *  order there.
  *
+ * Map is level-triggered on LZ for the buttons pressed while it is held, and a button keeps the role it went down with
+ * until it is let go: Start pressed as L (back to the command menu) does not become Start (surrender) when the menu
+ * goes, and A held before LZ stays A. LZ itself, held into a pick menu or down there, stays out of Z until it is let go
+ * (hu_combo_lz_claimed), so the turn that starts after a pick does not see a Z press.
+ *
  * The glyphs (hu_combo_glyph_for, hu_combo_glyph_render): while Map's combo is active (hu_combo_active) the menus'
  * icons for the buttons it moved show the buttons that press them now, in the player's choice of style. */
 #ifndef HIPPODROME_COMBO_BUTTON_H
@@ -72,6 +77,10 @@ typedef struct hu_combo {
     uint8_t context_reads; /* reads left for it */
     uint8_t active;        /* the last read: Map's combo was on (a pick menu, LZ held) */
     uint8_t wide;          /* and the menu was HU_COMBO_CTX_PICK_WIDE */
+    uint8_t lz_combo;      /* LZ has been the combo's since it went down or the menu came (hu_combo_lz_claimed) */
+    uint16_t held_last;    /* the buttons the combo moves (face buttons, A, B, L, R, Start, Z) held at the last read */
+    uint16_t combo_held;   /* of those, the ones that went down while the combo was on: still in its role */
+    uint16_t combo_out[10]; /* and what each of them presses in it */
 } hu_combo;
 
 void hu_combo_reset(hu_combo* s);
@@ -88,6 +97,9 @@ uint16_t hu_combo_update(hu_combo* s, hu_combo_mode mode, uint16_t buttons, unsi
 bool hu_combo_active(const hu_combo* s);
 /* LZ belongs to the combo (Map or Guard) in `context`: it is not a second Z there, for a port whose LZ is one elsewhere. */
 bool hu_combo_claims_lz(hu_combo_mode mode, hu_combo_context context);
+/* Once per read, before hu_combo_update: LZ (`lz` held) is the combo's at this read. It is from the first read the
+ * next read's context claims it (hu_combo_claims_lz) until it is let go, whatever the context does meanwhile. */
+bool hu_combo_lz_claimed(hu_combo* s, hu_combo_mode mode, bool lz);
 
 /* ---- Glyphs ---------------------------------------------------------------------------------------------------- */
 
