@@ -15,12 +15,14 @@ This enhancement is OFF by default in all games.
 
 ## Options
 
-Combo mode is enabled by holding ZL (level-triggered) while in the move or switch selection menus. This includes during move queuing, where ZL will no longer act as Z for cancel.
+Combo mode is enabled by holding ZL while in the move or switch selection menus. This includes during move queuing, where ZL will no longer act as Z for cancel.
 
 Combo Mode has three options: Off, Map, and guard.
 - Off is self-explanatory.
 - Map makes the face buttons + L/R act as C-buttons.
 - Guard makes it so in battle, C-buttons only work when ZL is held. Guard does not enable map.
+
+ZL never acts as Z in a battle when Map or Guard or enabled.
 
 ## Map mode mapping
 
