@@ -7,19 +7,22 @@
  * input claims of analog_dpad.h).
  *
  *  - HU_COMBO_MAP: in a pick menu (HU_COMBO_CTX_PICK, HU_COMBO_CTX_PICK_WIDE), while LZ is held (level-triggered:
- *    the mapping follows LZ at every read), North / East / South / West are C-Up / C-Right / C-Down / C-Left, and A and
- *    B (the face buttons' own N64 buttons) are not pressed; Start is L and Z is R (Z stays Z in the order queue's
- *    menus, where it cancels the order). In a switch menu for more than three Pokémon (HU_COMBO_CTX_PICK_WIDE: A and B
- *    pick party members there) B is on L and A on R, so Start and Z are the only L and R there.
+ *    the mapping follows LZ at every read), North / East / South / West are C-Up / C-Right / C-Down / C-Left; A and B
+ *    (the face buttons' own N64 buttons) are not pressed; Z is R (it stays Z in the order queue's menus, where it
+ *    cancels the order). In a switch menu for more than three Pokémon (HU_COMBO_CTX_PICK_WIDE: A and B pick party
+ *    members there) L is B, R is A and Start is L.
  *  - HU_COMBO_GUARD: anywhere in a battle (HU_COMBO_CTX_BATTLE and the pick menus) the C buttons work only while LZ
  *    is held, so a right stick bound to them cannot pick a move by accident. Guard does not map the face buttons.
- *  In both, LZ is the combo's in the pick menus, not a second Z (hu_combo_claims_lz): it no longer cancels a queued
- *  order there.
+ *  In both, LZ is the combo's all through a battle, never a second Z (hu_combo_claims_lz): it neither opens the order
+ *  queue nor cancels a queued order.
  *
  * Map is level-triggered on LZ for the buttons pressed while it is held, and a button keeps the role it went down with
  * until it is let go: Start pressed as L (back to the command menu) does not become Start (surrender) when the menu
- * goes, and A held before LZ stays A. LZ itself, held into a pick menu or down there, stays out of Z until it is let go
- * (hu_combo_lz_claimed), so the turn that starts after a pick does not see a Z press.
+ * goes, and A held before LZ stays A. LZ itself, held into a battle or down there, stays out of Z until it is let go
+ * (hu_combo_lz_claimed), so the screen after a battle does not see a Z press.
+ *
+ * Some controllers report a held trigger or shoulder button as up at every other read, now and then for up to three:
+ * the glyphs and the list R shows then flicker at the frame rate. hu_combo_steady evens that out.
  *
  * The glyphs (hu_combo_glyph_for, hu_combo_glyph_render): while Map's combo is active (hu_combo_active) the menus'
  * icons for the buttons it moved show the buttons that press them now, in the player's choice of style. */
@@ -70,6 +73,8 @@ typedef enum hu_combo_context {
 
 /* A context lasts this many controller reads after it is set (the code that sets it runs after the frame's read). */
 #define HU_COMBO_CONTEXT_READS 2
+/* hu_combo_steady: a held LZ, R or Z may be up for this many reads in a row and still counts as held. */
+#define HU_COMBO_DROPOUT_READS 3
 
 /* One controller's combo state. Zero it (or hu_combo_reset) to start. */
 typedef struct hu_combo {
@@ -77,7 +82,8 @@ typedef struct hu_combo {
     uint8_t context_reads; /* reads left for it */
     uint8_t active;        /* the last read: Map's combo was on (a pick menu, LZ held) */
     uint8_t wide;          /* and the menu was HU_COMBO_CTX_PICK_WIDE */
-    uint8_t lz_combo;      /* LZ has been the combo's since it went down or the menu came (hu_combo_lz_claimed) */
+    uint8_t lz_combo;      /* LZ has been the combo's since it went down or the battle came (hu_combo_lz_claimed) */
+    uint16_t held_before[HU_COMBO_DROPOUT_READS]; /* hu_combo_steady: what was held at the last reads */
     uint16_t held_last;    /* the buttons the combo moves (face buttons, A, B, L, R, Start, Z) held at the last read */
     uint16_t combo_held;   /* of those, the ones that went down while the combo was on: still in its role */
     uint16_t combo_out[10]; /* and what each of them presses in it */
@@ -89,6 +95,11 @@ void hu_combo_reset(hu_combo* s);
 void hu_combo_set_context(hu_combo* s, hu_combo_context context);
 /* The context of the next read (what hu_combo_update will use), without counting it down. */
 hu_combo_context hu_combo_context_now(const hu_combo* s);
+/* Once per read, before hu_combo_lz_claimed and hu_combo_update: `buttons` and `*lz` as the controller reports them.
+ * With Map or Guard on, in a battle, LZ, R and Z are let go only once they have been up for more than
+ * HU_COMBO_DROPOUT_READS reads in a row. Returns the buttons and sets `*lz` so. The buttons that pick are left alone:
+ * they may be tapped fast. */
+uint16_t hu_combo_steady(hu_combo* s, hu_combo_mode mode, uint16_t buttons, bool* lz);
 /* One controller read: `buttons` the N64 buttons from the player's bindings (LZ already taken out), `face` the
  * HU_FACE_* held, `lz` LZ held. Returns the N64 buttons the game reads, and counts the context down. With
  * HU_COMBO_OFF it returns `buttons` unchanged. */

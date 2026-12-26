@@ -32,7 +32,28 @@ static bool is_queue(hu_combo_context c) {
 }
 
 bool hu_combo_claims_lz(hu_combo_mode mode, hu_combo_context context) {
-    return mode != HU_COMBO_OFF && is_pick(context);
+    return mode != HU_COMBO_OFF && context != HU_COMBO_CTX_NONE;
+}
+
+/* What hu_combo_steady evens out: held rather than tapped. (LZ is kept in the A bit, which is not one of them.) */
+#define STEADY_BUTTONS (HU_N64_R | HU_N64_Z)
+#define STEADY_LZ HU_N64_A
+
+uint16_t hu_combo_steady(hu_combo* s, hu_combo_mode mode, uint16_t buttons, bool* lz) {
+    const uint16_t held = (uint16_t)((buttons & STEADY_BUTTONS) | (*lz ? STEADY_LZ : 0));
+    uint16_t out = held;
+    int i;
+
+    if (mode == HU_COMBO_OFF || hu_combo_context_now(s) == HU_COMBO_CTX_NONE) {
+        memset(s->held_before, 0, sizeof s->held_before);
+        return buttons;
+    }
+    for (i = HU_COMBO_DROPOUT_READS - 1; i >= 0; i--) {
+        out |= s->held_before[i];
+        s->held_before[i] = i > 0 ? s->held_before[i - 1] : held;
+    }
+    *lz = (out & STEADY_LZ) != 0;
+    return (uint16_t)(buttons | (out & STEADY_BUTTONS));
 }
 
 /* The buttons the combo moves ("sources"): the four face buttons, then N64 buttons. Each keeps the role it had when
@@ -49,7 +70,7 @@ static uint16_t combo_output(int i, hu_combo_context ctx) {
         case HU_N64_B: return 0;                             /* (the face buttons' own: they are C buttons now) */
         case HU_N64_L: return is_wide(ctx) ? HU_N64_B : HU_N64_L; /* B on L, A on R for more than three */
         case HU_N64_R: return is_wide(ctx) ? HU_N64_A : HU_N64_R;
-        case HU_N64_START: return HU_N64_L;                  /* L on Start */
+        case HU_N64_START: return is_wide(ctx) ? HU_N64_L : HU_N64_START; /* L on Start, where L is B */
         case HU_N64_Z: return is_queue(ctx) ? HU_N64_Z : HU_N64_R; /* R on Z, but Z cancels in the order queue */
         default: return 0;
     }
