@@ -107,6 +107,9 @@ uint16_t hu_combo_update(hu_combo* s, hu_combo_mode mode, uint16_t buttons, unsi
         }
         if (s->combo_held & bit) {
             remove |= kSourceN64[i];
+            if (i < SRC_FACE) { /* a player can also have bound it to a C button: not pressed beside the combo's */
+                remove |= HU_N64_C_ALL;
+            }
             add |= s->combo_out[i];
         }
     }
