@@ -47,6 +47,13 @@ int main(void) {
     hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, L | R | CL, 0, true), L | R | CL);
     CHECK(!s.wide);
+    /* a face button the player also bound to a C button presses only the combo's one, until it is let go */
+    hu_combo_reset(&s);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, CL, HU_FACE_NORTH, true), CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, CL, HU_FACE_NORTH, false), CU);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, 0, 0, false), 0);
+    CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, CL, HU_FACE_NORTH, false), CL); /* its own again without LZ */
+    CHECK_EQ(fresh(HU_COMBO_MAP, HU_COMBO_CTX_PICK_WIDE, CD, HU_FACE_WEST, true), CL);
     /* without LZ (level-triggered): the face buttons are A / B again at once */
     hu_combo_reset(&s);
     CHECK_EQ(read_in(&s, HU_COMBO_MAP, HU_COMBO_CTX_PICK, A, HU_FACE_SOUTH, false), A);
