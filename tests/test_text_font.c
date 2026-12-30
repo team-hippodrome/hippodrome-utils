@@ -80,6 +80,7 @@ int main(void) {
     u = hu_unifont_parse(data, len);
     CHECK(hu_unifont_count(u) > 1000);
     CHECK(hu_unifont_has(u, 0x00E9) && hu_unifont_has(u, 0x65E5) && hu_unifont_has(u, 0xD55C));
+    CHECK(hu_unifont_has(u, 0x9F99) && hu_unifont_has(u, 0x9F8D)); // Chinese: the simplified and traditional dragon
     hu_unifont_free(u);
     free(data);
     data = read_all(HU_FONT_DIR "/pop_subset.ttf", &len);
