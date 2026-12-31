@@ -4,11 +4,12 @@
  * or the game's own formula).
  *
  * Levelling down stops at the species' minimum obtainable level (the spec's table, Gen I and Gen II with
- * tradebacks), and is refused while the Pokémon knows a move it can only have learnt by level-up above the new
- * level. A move learnt by level-up in Red/Blue, Yellow, Gold/Silver or Crystal counts at the lowest level any of them
- * (or a pre-evolution) teaches it. A move the species can also get at any level (a Gen I or Gen II TM/HM, a Crystal
- * move tutor, a Gen II egg move of its family) never refuses a level, nor does one it never learns by level-up
- * (an event move, such as Pikachu's Surf). Move and species numbers are the games' own (#001-#251; move ids 1-251).
+ * tradebacks), and is refused while its moveset would be illegal at the new level. Legal here means obtainable in
+ * Red/Blue, Yellow, Gold/Silver or Crystal with Time Capsule trade-backs (hu_la_move_legal_level): a level-up move
+ * from the lowest level any of them (or a pre-evolution) teaches it; Lv. 5 for one a Gen II egg hatches with because
+ * both parents know it; any level for a Gen I or Gen II TM/HM, a Crystal move tutor move or a Gen II egg move of its
+ * family. A move the species never gets in those games (an event move, such as Pikachu's Surf) never refuses a level:
+ * the game's own check decides those. Move and species numbers are the games' own (#001-#251; move ids 1-251).
  *
  * Nothing here knows a game's memory layout or its cups: the port fills hu_la_rules for the cup being entered. */
 #ifndef HIPPODROME_LEVEL_ADJUSTMENT_H
@@ -56,6 +57,11 @@ int hu_la_min_obtainable_level(int species, bool jp_blue);
 /* The lowest level `species` can know `move` at: 0 when any level will do (TM/HM, tutor, egg move, never learnt by
  * level-up, or an unknown species or move), else the lowest level-up level. */
 int hu_la_move_min_level(int species, int move);
+
+/* Whether `species` can legally know `move`, trade-backs included: -1 when it never gets it in these games (or for
+ * an unknown species or move), 0 at any level, else the lowest level it can know it at. For a port's own moveset
+ * legality check: the move is legal at `level` when the result is 0 or at most `level`. */
+int hu_la_move_legal_level(int species, int move);
 
 /* The level a Pokémon above the cup's limit is levelled down to: the cup's highest level, or with a total the
  * largest level `brought` Pokémon can all have (155 / 3 = 51), never below the cup's minimum nor the species'

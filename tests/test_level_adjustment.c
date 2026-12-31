@@ -26,17 +26,26 @@ int main(void) {
 
     /* moves: lowest level-up level over the games and pre-evolutions; any-level moves give 0 */
     CHECK_EQ(hu_la_move_min_level(PIKACHU, AGILITY), 33);
-    CHECK_EQ(hu_la_move_min_level(PIKACHU, SLAM), 20);
+    CHECK_EQ(hu_la_move_min_level(PIKACHU, SLAM), 20);      /* Pichu never learns it: no egg route */
     CHECK_EQ(hu_la_move_min_level(PIKACHU, THUNDERSHOCK), 1);
     CHECK_EQ(hu_la_move_min_level(PIKACHU, THUNDER), 0);    /* TM25 */
     CHECK_EQ(hu_la_move_min_level(PIKACHU, SURF), 0);       /* event move: never learnt by level-up */
     CHECK_EQ(hu_la_move_min_level(SNORLAX, BODY_SLAM), 0);  /* level-up at 35, but also TM08 */
     CHECK_EQ(hu_la_move_min_level(SNORLAX, HARDEN), 41);
     CHECK_EQ(hu_la_move_min_level(CHARIZARD, FLAMETHROWER), 0); /* Crystal's move tutor */
-    CHECK_EQ(hu_la_move_min_level(CHARIZARD, SLASH), 30);   /* Charmander's in Red/Blue */
-    CHECK_EQ(hu_la_move_min_level(CHARIZARD, FIRE_SPIN), 46);
+    CHECK_EQ(hu_la_move_min_level(CHARIZARD, SLASH), 5);    /* a Gen II egg: Charmander learns it by level-up */
+    CHECK_EQ(hu_la_move_min_level(CHARIZARD, FIRE_SPIN), 5);
+    CHECK_EQ(hu_la_move_min_level(DRAGONITE, SLAM), 5);
     CHECK_EQ(hu_la_move_min_level(DRAGONITE, WING_ATTACK), 55);
     CHECK_EQ(hu_la_move_min_level(0, TACKLE), 0);
+    /* legality query: -1 never, 0 any level, else the level */
+    CHECK_EQ(hu_la_move_legal_level(PIKACHU, SURF), -1);
+    CHECK_EQ(hu_la_move_legal_level(PIKACHU, THUNDER), 0);
+    CHECK_EQ(hu_la_move_legal_level(PIKACHU, AGILITY), 33);
+    CHECK_EQ(hu_la_move_legal_level(SNORLAX, HARDEN), 41);
+    CHECK_EQ(hu_la_move_legal_level(SNORLAX, FLAMETHROWER), 0); /* Crystal's tutor */
+    CHECK_EQ(hu_la_move_legal_level(SNORLAX, SLASH), -1);
+    CHECK_EQ(hu_la_move_legal_level(0, TACKLE), -1);
 
     /* targets */
     CHECK_EQ(hu_la_level_down_target(&l30, PIKACHU), 30);
@@ -83,7 +92,7 @@ int main(void) {
     r = hu_la_adjust(&l30, CHARIZARD, 50, moves); /* minimum 36 > 30 */
     CHECK_EQ(r.status, HU_LA_BLOCKED_MIN);
     CHECK_EQ(r.level, 36);
-    r = hu_la_adjust(&l50, CHARIZARD, 60, moves); /* to 51: Fire Spin is learnt at 46, Wing Attack at 36 */
+    r = hu_la_adjust(&l50, CHARIZARD, 60, moves); /* to 51: Wing Attack is learnt at 36 */
     CHECK_EQ(r.status, HU_LA_DOWN);
     CHECK_EQ(r.level, 51);
     /* Dragonite: down to 55 only, and Wing Attack is learnt there */

@@ -13,9 +13,14 @@ int hu_la_min_obtainable_level(int species, bool jp_blue) {
 }
 
 int hu_la_move_min_level(int species, int move) {
+    int level = hu_la_move_legal_level(species, move);
+    return level < 0 ? 0 : level;
+}
+
+int hu_la_move_legal_level(int species, int move) {
     int lo, hi;
     if (species < 1 || species > HU_LA_NUM_SPECIES || move < 1 || move > HU_LA_NUM_MOVES) {
-        return 0;
+        return -1;
     }
     if (hu_la_any_level[species - 1][move >> 3] & (1 << (move & 7))) {
         return 0;
@@ -33,7 +38,7 @@ int hu_la_move_min_level(int species, int move) {
             hi = mid;
         }
     }
-    return 0;
+    return -1;
 }
 
 int hu_la_level_down_target(const hu_la_rules* rules, int species) {

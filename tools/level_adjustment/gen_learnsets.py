@@ -9,7 +9,10 @@ master). For every species #001-#251 the table gives:
 - the lowest level at which each move is learnt by level-up, over Red/Blue, Yellow, Gold/Silver and Crystal and over
   the species' pre-evolutions (a move a pre-evolution learns at Lv. N can be known from Lv. N on),
 - the moves it can know at any level: a TM/HM (Gen I or Gen II), a Crystal move tutor move or a Gen II egg move of
-  its evolution family.
+  its evolution family,
+- Lv. 5 for a level-up move a Gen II egg can hatch with because both parents know it.
+
+A species/move pair missing from both tables is a move the species can't get in these games (an event move).
 
 Moves are the games' own move ids (Gen II numbers the 165 Gen I moves the same way). Only text of the disassemblies
 is read; no game data is copied from a ROM.
@@ -130,6 +133,9 @@ def main():
     any_level = [set() for _ in range(NUM_SPECIES + 1)]
     egg = [set() for _ in range(NUM_SPECIES + 1)]
     evolves_to = [set() for _ in range(NUM_SPECIES + 1)]
+    gen2_levelup = [set() for _ in range(NUM_SPECIES + 1)]  # what Gold/Silver/Crystal teach by level-up
+    gender = {}      # species -> GENDER_* (Crystal)
+    egg_groups = {}  # species -> {EGG_*}
 
     def learn(species, level, move):
         if level < 1:
@@ -185,6 +191,7 @@ def main():
                 evolves_to[i + 1].add(e)
             for level, move in ls:
                 learn(i + 1, level, move)
+                gen2_levelup[i + 1].add(move)
         etext = read(os.path.join(root, "data/pokemon/egg_moves.asm"))
         elabels = parse_labels(etext)
         eptrs = pointer_table(read(os.path.join(root, "data/pokemon/egg_move_pointers.asm")), "EggMovePointers::")
@@ -200,6 +207,11 @@ def main():
             if not m or m.group(1) not in species:
                 continue
             any_level[species[m.group(1)]] |= tmhm_moves(bt, moves)
+            g = re.search(r"db\s+(GENDER_\w+)", bt)
+            e = re.search(r"dn\s+(EGG_\w+)\s*,\s*(EGG_\w+)", bt)
+            if g and e:
+                gender[species[m.group(1)]] = g.group(1)
+                egg_groups[species[m.group(1)]] = {e.group(1), e.group(2)}
 
     # pre-evolutions: what a pre-evolution learns or knows at any level, the evolved form can know too
     pre = [set() for _ in range(NUM_SPECIES + 1)]
@@ -215,15 +227,47 @@ def main():
                 ancestors(p, seen)
         return seen
 
-    final_lowest = [dict() for _ in range(NUM_SPECIES + 1)]
-    final_any = [set() for _ in range(NUM_SPECIES + 1)]
+    def combine():
+        fl = [dict() for _ in range(NUM_SPECIES + 1)]
+        fa = [set() for _ in range(NUM_SPECIES + 1)]
+        for s in range(1, NUM_SPECIES + 1):
+            for a in [s] + sorted(ancestors(s)):
+                for mv, lv in lowest[a].items():
+                    if mv not in fl[s] or lv < fl[s][mv]:
+                        fl[s][mv] = lv
+                fa[s] |= any_level[a] | egg[a]
+        return fl, fa
+
+    # Gen II breeding: an egg hatches knowing a move the baby learns by level-up when both parents know it. The
+    # mother is of the baby's family (female possible, not in the No Eggs group), the father a male of a species
+    # sharing an egg group with her (Ditto passes nothing). The baby hatches at Lv. 5, so the move is known from 5 on.
+    # Repeated until nothing changes (chain breeding: a bred move makes more fathers).
+    descendants = [set() for _ in range(NUM_SPECIES + 1)]
     for s in range(1, NUM_SPECIES + 1):
-        line = [s] + sorted(ancestors(s))
-        for a in line:
-            for mv, lv in lowest[a].items():
-                if mv not in final_lowest[s] or lv < final_lowest[s][mv]:
-                    final_lowest[s][mv] = lv
-            final_any[s] |= any_level[a] | egg[a]
+        for a in ancestors(s):
+            descendants[a].add(s)
+    roots = [s for s in range(1, NUM_SPECIES + 1) if not pre[s]]
+    female = lambda s: gender.get(s) not in ("GENDER_F0", "GENDER_UNKNOWN", None)
+    male = lambda s: gender.get(s) not in ("GENDER_F100", "GENDER_UNKNOWN", None)
+    breeds = lambda s: bool(egg_groups.get(s, set()) - {"EGG_NONE", "EGG_DITTO"})
+    while True:
+        fl, fa = combine()
+        knows = [set(fl[s]) | fa[s] for s in range(NUM_SPECIES + 1)]
+        added = False
+        for r in roots:
+            mothers = [s for s in [r] + sorted(descendants[r]) if female(s) and breeds(s)]
+            groups = set().union(*(egg_groups[s] for s in mothers)) - {"EGG_NONE", "EGG_DITTO"} if mothers else set()
+            fathers = [s for s in range(1, NUM_SPECIES + 1) if male(s) and egg_groups.get(s, set()) & groups]
+            for mv in sorted(gen2_levelup[r]):
+                if lowest[r].get(mv, 99) <= 5:
+                    continue
+                if any(mv in knows[m] for m in mothers) and any(mv in knows[f] for f in fathers):
+                    lowest[r][mv] = 5
+                    added = True
+        if not added:
+            break
+    final_lowest, final_any = fl, fa
+    for s in range(1, NUM_SPECIES + 1):
         # a move it also gets at any level never limits the level
         for mv in list(final_lowest[s]):
             if mv in final_any[s]:
