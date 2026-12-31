@@ -57,6 +57,12 @@ int hu_la_min_obtainable_level(int species, bool jp_blue);
  * level-up, or an unknown species or move), else the lowest level-up level. */
 int hu_la_move_min_level(int species, int move);
 
+/* Whether `species` at `level` can know `move` in Gen I or Gen II with tradebacks: a TM/HM, tutor or egg move at any
+ * level, a level-up move from the lowest level it is learnt at. For a game's own legality check (the pink names),
+ * which knows only its own generation's sources: a move is legal if either accepts it. A move this refuses at a lower
+ * level is one hu_la_adjust refuses to level down for. False for event moves and unknown species or moves. */
+bool hu_la_move_legal(int species, int level, int move);
+
 /* The level a Pokémon above the cup's limit is levelled down to: the cup's highest level, or with a total the
  * largest level `brought` Pokémon can all have (155 / 3 = 51), never below the cup's minimum nor the species'
  * minimum obtainable level. Above max_level means it can't go down. */

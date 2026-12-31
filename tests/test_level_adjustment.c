@@ -38,6 +38,16 @@ int main(void) {
     CHECK_EQ(hu_la_move_min_level(DRAGONITE, WING_ATTACK), 55);
     CHECK_EQ(hu_la_move_min_level(0, TACKLE), 0);
 
+    /* legal with tradebacks: any-level moves always, level-up moves from their level, event moves never */
+    CHECK_EQ(hu_la_move_legal(PIKACHU, 5, THUNDER), true);
+    CHECK_EQ(hu_la_move_legal(PIKACHU, 32, AGILITY), false);
+    CHECK_EQ(hu_la_move_legal(PIKACHU, 33, AGILITY), true);
+    CHECK_EQ(hu_la_move_legal(PIKACHU, 100, SURF), false);
+    CHECK_EQ(hu_la_move_legal(CHARIZARD, 36, FLAMETHROWER), true); /* tutor */
+    CHECK_EQ(hu_la_move_legal(SNORLAX, 5, SURF), true);
+    CHECK_EQ(hu_la_move_legal(PIKACHU, 50, 0), false);
+    CHECK_EQ(hu_la_move_legal(0, 50, TACKLE), false);
+
     /* targets */
     CHECK_EQ(hu_la_level_down_target(&l30, PIKACHU), 30);
     CHECK_EQ(hu_la_level_down_target(&l50, PIKACHU), 51);   /* 155 / 3 */

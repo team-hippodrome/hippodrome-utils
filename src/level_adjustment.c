@@ -12,16 +12,15 @@ int hu_la_min_obtainable_level(int species, bool jp_blue) {
     return hu_la_min_levels[species - 1][jp_blue ? 1 : 0];
 }
 
-int hu_la_move_min_level(int species, int move) {
-    int lo, hi;
-    if (species < 1 || species > HU_LA_NUM_SPECIES || move < 1 || move > HU_LA_NUM_MOVES) {
-        return 0;
-    }
-    if (hu_la_any_level[species - 1][move >> 3] & (1 << (move & 7))) {
-        return 0;
-    }
-    lo = hu_la_learn_offsets[species - 1];
-    hi = hu_la_learn_offsets[species];
+/* The move can be known at any level (TM/HM, tutor, egg move). */
+static bool any_level(int species, int move) {
+    return (hu_la_any_level[species - 1][move >> 3] & (1 << (move & 7))) != 0;
+}
+
+/* The lowest level-up level, 0 when the species doesn't learn the move by level-up. */
+static int learnt_at(int species, int move) {
+    int lo = hu_la_learn_offsets[species - 1];
+    int hi = hu_la_learn_offsets[species];
     while (lo < hi) { /* sorted by move */
         int mid = (lo + hi) / 2;
         if (hu_la_learns[mid].move == move) {
@@ -34,6 +33,29 @@ int hu_la_move_min_level(int species, int move) {
         }
     }
     return 0;
+}
+
+static bool in_range(int species, int move) {
+    return species >= 1 && species <= HU_LA_NUM_SPECIES && move >= 1 && move <= HU_LA_NUM_MOVES;
+}
+
+int hu_la_move_min_level(int species, int move) {
+    if (!in_range(species, move) || any_level(species, move)) {
+        return 0;
+    }
+    return learnt_at(species, move);
+}
+
+bool hu_la_move_legal(int species, int level, int move) {
+    int at;
+    if (!in_range(species, move)) {
+        return false;
+    }
+    if (any_level(species, move)) {
+        return true;
+    }
+    at = learnt_at(species, move);
+    return at != 0 && at <= level;
 }
 
 int hu_la_level_down_target(const hu_la_rules* rules, int species) {
