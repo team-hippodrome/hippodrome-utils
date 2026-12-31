@@ -1,6 +1,7 @@
 /* Level adjustment (docs/specs/LEVEL_ADJUSTMENT.md, include/hippodrome/level_adjustment.h). */
 #include "hippodrome/level_adjustment.h"
 
+#include <stddef.h>
 #include <string.h>
 
 #include "level_adjustment_data.h"
@@ -9,7 +10,7 @@ int hu_la_min_obtainable_level(int species, bool jp_blue) {
     if (species < 1 || species > HU_LA_NUM_SPECIES) {
         return 0;
     }
-    return hu_la_min_levels[species - 1][jp_blue ? 1 : 0];
+    return jp_blue ? hu_la_species[species - 1].min_level_jp_blue : hu_la_species[species - 1].min_level;
 }
 
 int hu_la_move_min_level(int species, int move) {
@@ -18,24 +19,21 @@ int hu_la_move_min_level(int species, int move) {
 }
 
 int hu_la_move_legal_level(int species, int move) {
-    int lo, hi;
+    const hu_la_species_data* d;
+    const unsigned char* a;
+    const hu_la_learn* l;
     if (species < 1 || species > HU_LA_NUM_SPECIES || move < 1 || move > HU_LA_NUM_MOVES) {
         return -1;
     }
-    if (hu_la_any_level[species - 1][move >> 3] & (1 << (move & 7))) {
-        return 0;
-    }
-    lo = hu_la_learn_offsets[species - 1];
-    hi = hu_la_learn_offsets[species];
-    while (lo < hi) { /* sorted by move */
-        int mid = (lo + hi) / 2;
-        if (hu_la_learns[mid].move == move) {
-            return hu_la_learns[mid].level;
+    d = &hu_la_species[species - 1];
+    for (a = d->any; *a != HU_MOVE_NONE; a++) {
+        if (*a == move) {
+            return 0;
         }
-        if (hu_la_learns[mid].move < move) {
-            lo = mid + 1;
-        } else {
-            hi = mid;
+    }
+    for (l = d->learns; l->move != HU_MOVE_NONE; l++) {
+        if (l->move == move) {
+            return l->level;
         }
     }
     return -1;

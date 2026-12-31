@@ -2,18 +2,23 @@
 #ifndef HIPPODROME_LEVEL_ADJUSTMENT_DATA_H
 #define HIPPODROME_LEVEL_ADJUSTMENT_DATA_H
 
-#define HU_LA_NUM_SPECIES 251
-#define HU_LA_NUM_MOVES 251
-#define HU_LA_MOVE_BYTES ((HU_LA_NUM_MOVES + 8) / 8)
+#include "hippodrome/pokemon_ids.h"
+
+#define HU_LA_NUM_SPECIES HU_SPECIES_COUNT
+#define HU_LA_NUM_MOVES HU_MOVE_COUNT
 
 typedef struct hu_la_learn {
-    unsigned char move;
-    unsigned char level;
+    unsigned char move;  /* hu_move */
+    unsigned char level; /* the lowest level the species can legally know it at */
 } hu_la_learn;
 
-extern const unsigned char hu_la_any_level[HU_LA_NUM_SPECIES][HU_LA_MOVE_BYTES];
-extern const hu_la_learn hu_la_learns[];
-extern const unsigned short hu_la_learn_offsets[HU_LA_NUM_SPECIES + 1];
-extern const unsigned char hu_la_min_levels[HU_LA_NUM_SPECIES][2];
+typedef struct hu_la_species_data {
+    unsigned char min_level;         /* minimum obtainable level */
+    unsigned char min_level_jp_blue; /* the same with Japanese Blue's in-game trades */
+    const hu_la_learn* learns;       /* ends with HU_MOVE_NONE */
+    const unsigned char* any;        /* moves known at any level; ends with HU_MOVE_NONE */
+} hu_la_species_data;
+
+extern const hu_la_species_data hu_la_species[HU_LA_NUM_SPECIES];
 
 #endif
