@@ -11,7 +11,7 @@ Pokemon can only level down to the level in the table below. They cannot be leve
 
 For cups that have a total level cap, the level down is set to the maximum of:
 - The Pokemon's minimum obtainable level
-- the smallest number such that `number_of_pokemon_pickable * level <= level cap`. For 155 level cap tournaments like Poke cup, that would be 51.
+- the largest number such that `number_of_pokemon_pickable * level <= level cap`. For 155 level cap tournaments like Poke cup, that would be 51.
 
 ## Minimum Obtainable Levels for Every Gen I & Gen II Pokémon (With Tradebacks)
 
